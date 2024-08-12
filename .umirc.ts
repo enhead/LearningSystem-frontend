@@ -7,7 +7,7 @@ export default defineConfig({
   initialState: {},
   request: {},
   layout: {
-    title: '@umijs/max',
+    title: 'smart-learning',
   },
   routes: [
     {
@@ -25,9 +25,26 @@ export default defineConfig({
       component: './Access',
     },
     {
-      name: ' CRUD 示例',
-      path: '/table',
-      component: './Table',
+      name: '教务管理',
+      path: '/TeachingManage',
+      icon: 'TeamOutlined',
+      routes: [
+        {
+          path: 'List',
+          name: '教学计划',
+          component: './TeachingManage',
+        },
+        {
+          path: 'Course',
+          name: '课程详情',
+          component: './TeachingManage/CourseDetail',
+        },
+      ],
+    },
+    {
+      path: '/login',
+      component: './Login',
+      menuRender: false,
     },
   ],
   npmClient: 'npm',

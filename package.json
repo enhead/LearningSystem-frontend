@@ -12,11 +12,13 @@
   },
   "dependencies": {
     "@ant-design/charts": "^2.1.2",
-    "@ant-design/icons": "^5.0.1",
+    "@ant-design/icons": "^5.2.5",
     "@ant-design/plots": "^2.2.8",
-    "@ant-design/pro-components": "^2.4.4",
+    "@ant-design/pro-components": "^2.7.15",
     "@umijs/max": "^4.3.12",
-    "antd": "^5.4.0"
+    "antd": "^5.4.0",
+    "react": "^18.3.1",
+    "react-canvas-nest": "^1.1.1"
   },
   "devDependencies": {
     "@types/react": "^18.0.33",
