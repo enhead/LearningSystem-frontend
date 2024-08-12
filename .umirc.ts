@@ -42,9 +42,18 @@ export default defineConfig({
       ],
     },
     {
-      path: '/login',
-      component: './Login',
+      path: '/', // 嵌套路由外面的组件会覆盖内部的组件
       menuRender: false,
+      routes: [
+        {
+          path: 'login',
+          component: './Login',
+        },
+        {
+          path: 'preLogin',
+          component: './Login/preLogin',
+        },
+      ],
     },
   ],
   npmClient: 'npm',

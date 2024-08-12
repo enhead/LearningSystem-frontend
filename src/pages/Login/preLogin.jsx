@@ -13,7 +13,7 @@ import { base64ToSvg } from '@/utils/format';
 import ReactCanvasNest from 'react-canvas-nest/src';
 import styles from './index.module.css';
 
-function Login() {
+function PreLogin() {
   const [captcha, setCaptcha] = useState(null);
   const [loginInfo, setLoginInfo] = useState({
     loginId: '',
@@ -194,4 +194,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default PreLogin;

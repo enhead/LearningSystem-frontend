@@ -1,0 +1,73 @@
+// 运行时配置
+
+// 全局初始化数据配置，用于 Layout 用户信息和权限初始化
+// 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
+/**
+ * 初始化数据 + 权限管理
+ * @returns {Promise<void>}
+ */
+export async function getInitialState() {
+  // if (location.pathname === '/preLogin') {
+  //     // 获取前置 token
+  //     const preLoginToken = localStorage.getItem('preLoginToken');
+  //     if (preLoginToken) {
+  //         // 判断 preLoginToken 是否有效
+  //         // const result = await AdminController.getInfo()
+  //         // if (result.data) {
+  //         //   // 说明不仅有 token，而且该 token 还是有效的
+  //         //   // 那么就不允许跳转
+  //         //   message.warning('请先退出后再登录');
+  //         //   history.go(-1);
+  //         // }
+  //         message.warning('请先退出后再登录');
+  //         history.go(-1);
+  //     }
+  // } else if (location.pathname === '/preLogin/login') {
+  //     const preLoginToken = localStorage.getItem('preLoginToken');
+  //     if (!preLoginToken) {
+  //         // 说明没有前置 token
+  //         message.warning('请先授权再登录');
+  //         history.push('/preLogin');
+  //     }
+  //     const loginToken = localStorage.getItem('loginToken');
+  //     if (loginToken) {
+  //         // 判断 loginToken 是否有效
+  //         // const result = await AdminController.getInfo()
+  //         // if (result.data) {
+  //         //   // 说明不仅有 token，而且该 token 还是有效的
+  //         //   // 那么就不允许跳转
+  //         //   message.warning('请先退出后再登录');
+  //         //   history.go(-1);
+  //         // }
+  //         message.warning('请先退出后再登录');
+  //         history.go(-1);
+  //     }
+  // } else {
+  //     const preLoginToken = localStorage.getItem('preLoginToken');
+  //     // 获取登录 token
+  //     const loginToken = localStorage.getItem('loginToken');
+  //     if (!loginToken || !preLoginToken) {
+  //         // 说明没有登录 token
+  //         message.warning('请先登录');
+  //         history.push('/preLogin');
+  //     }
+  //     const result = await AdminController.getInfo();
+  //     if (!result.data) {
+  //         localStorage.removeItem('loginToken');
+  //         localStorage.removeItem('preLoginToken');
+  //         message.warning('登录已过期，请重新登录');
+  //         history.push('/preLogin');
+  //     }
+  //     return result.data;
+  // }
+  return {};
+}
+
+export const layout = () => {
+  return {
+    logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
+    menu: {
+      locale: false,
+    },
+  };
+};
