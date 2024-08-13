@@ -21,11 +21,6 @@ export default defineConfig({
       component: './Home',
     },
     {
-      name: '权限演示',
-      path: '/access',
-      component: './Access',
-    },
-    {
       name: '教务管理',
       path: '/TeachingManage',
       icon: 'TeamOutlined',
