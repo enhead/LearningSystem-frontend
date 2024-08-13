@@ -6,7 +6,7 @@ import { message } from 'antd';
 
 /**
  * 初始化数据 + 权限管理
- * @returns {Promise<void>}
+ * @returns {Promise<void>} 返回初始化的数据 如用户信息权限等
  */
 export async function getInitialState() {
   // if (location.pathname === '/preLogin') {
@@ -24,7 +24,7 @@ export async function getInitialState() {
   //         message.warning('请先退出后再登录');
   //         history.go(-1);
   //     }
-  // } else if (location.pathname === '/preLogin/login') {
+  // } else if (location.pathname === '/login') {
   //     const preLoginToken = localStorage.getItem('preLoginToken');
   //     if (!preLoginToken) {
   //         // 说明没有前置 token
@@ -76,4 +76,20 @@ export const layout = () => {
       message.success('退出成功');
     },
   };
+};
+
+export const request = {
+  timeout: 30000,
+  requestInterceptors: [
+    function (url, options) {
+      const preLoginToken = localStorage.getItem('preLoginToken');
+      if (preLoginToken) {
+        options.headers['Authorization'] = 'Bearer' + preLoginToken;
+      }
+      return {
+        url,
+        options,
+      };
+    },
+  ],
 };
