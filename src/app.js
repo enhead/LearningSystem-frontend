@@ -65,6 +65,10 @@ export async function getInitialState() {
   return { name: 'xxx' };
 }
 
+/**
+ * 登出
+ * @returns {{logout: logout, logo: string, menu: {locale: boolean}}}
+ */
 export const layout = () => {
   return {
     logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
@@ -78,11 +82,16 @@ export const layout = () => {
   };
 };
 
+/**
+ * 请求
+ * @type {{requestInterceptors: (function(*, *): {options: *, url: *})[], timeout: number}}
+ */
 export const request = {
   timeout: 30000,
   requestInterceptors: [
     function (url, options) {
       const preLoginToken = localStorage.getItem('preLoginToken');
+      // 有 token 需要携带上
       if (preLoginToken) {
         options.headers['Authorization'] = 'Bearer' + preLoginToken;
       }
