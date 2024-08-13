@@ -9,8 +9,15 @@ function getCaptcha() {
   });
 }
 
-function login(loginInfo) {
+function preLogin(loginInfo) {
   return request('/api/user/login', {
+    method: 'POST',
+    data: loginInfo,
+  });
+}
+
+function login(loginInfo) {
+  return request('/api/student/huebImport', {
     method: 'POST',
     data: loginInfo,
   });
@@ -18,5 +25,6 @@ function login(loginInfo) {
 
 export default {
   getCaptcha,
+  preLogin,
   login,
 };

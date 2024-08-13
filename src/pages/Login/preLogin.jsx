@@ -1,72 +1,37 @@
 import AdminController from '@/services/admin';
 import {
-  BarcodeOutlined,
   CopyrightOutlined,
   LockOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Button, Col, Form, Input, message, Row } from 'antd';
-import { useEffect, useState } from 'react';
-// 请求方法
-
-import { base64ToSvg } from '@/utils/format';
+import { Button, Form, Input, message, Select } from 'antd';
+import { useState } from 'react';
 import ReactCanvasNest from 'react-canvas-nest/src';
 import styles from './index.module.css';
 
 function PreLogin() {
-  const [captcha, setCaptcha] = useState(null);
   const [loginInfo, setLoginInfo] = useState({
-    loginId: '',
-    loginPwd: '',
-    captcha: '',
-    remember: true,
+    accountId: '',
+    password: '',
+    role: 1,
   });
-
-  useEffect(() => {
-    getCaptcha();
-  }, []);
-
-  const getCaptcha = async () => {
-    const result = await AdminController.getCaptcha();
-    const svgCaptcha = base64ToSvg(result.data.captcha);
-    setCaptcha(svgCaptcha);
-  };
 
   /**
    * 提交表单，进行登录操作
    */
   async function onFinish() {
-    const result = await AdminController.login(loginInfo);
-    console.log(result);
+    const result = await AdminController.preLogin(loginInfo);
+    console.log('=>(preLogin.jsx:31) result', result);
     if (result.data) {
-      const adminInfo = result.data;
-      if (!adminInfo.data) {
-        // 账号密码不正确
-        message.error('账号或密码不正确');
-        captchaClickHandle();
-      } else if (!adminInfo.data.enabled) {
-        // 账号已经被禁用
-        message.warning('该账号已经被冻结，请联系管理员');
-        captchaClickHandle();
-      } else {
-        // 说明账号密码正确
-        // 存储 token
-        localStorage.setItem('adminToken', adminInfo.token);
-        // 跳转到后台管理系统首页
-        location.href = '/';
-      }
+      // 说明账号密码正确
+      // 存储 token
+      localStorage.setItem('preLoginToken', result.data.token);
+      // 跳转到后台管理系统首页
+      location.href = '/login';
     } else {
       // 显示服务器返回的错误信息
       message.warning(result.msg);
-      captchaClickHandle();
     }
-  }
-
-  /**
-   * 获取新的验证码
-   */
-  async function captchaClickHandle() {
-    getCaptcha();
   }
 
   // 用户填写内容时更新表单控件内容
@@ -77,6 +42,7 @@ function PreLogin() {
     } else {
       newLoginInfo[key] = newInfo;
     }
+    console.log('newLoginInfo', newLoginInfo);
     setLoginInfo(newLoginInfo);
   }
 
@@ -102,7 +68,7 @@ function PreLogin() {
         >
           {/* 输入账号 */}
           <Form.Item
-            name="username"
+            name="accountId"
             rules={[
               {
                 required: true,
@@ -113,8 +79,8 @@ function PreLogin() {
             <Input
               prefix={<UserOutlined className="site-form-item-icon" />}
               placeholder="请输入账号"
-              value={loginInfo.loginId}
-              onChange={(e) => updateInfo(e.target.value, 'loginId')}
+              value={loginInfo.accountId}
+              onChange={(e) => updateInfo(e.target.value, 'accountId')}
             />
           </Form.Item>
 
@@ -132,48 +98,29 @@ function PreLogin() {
               prefix={<LockOutlined className="site-form-item-icon" />}
               type="password"
               placeholder="请输入密码"
-              value={loginInfo.loginPwd}
-              onChange={(e) => updateInfo(e.target.value, 'loginPwd')}
+              value={loginInfo.password}
+              onChange={(e) => updateInfo(e.target.value, 'password')}
             />
           </Form.Item>
 
-          {/* 验证码 */}
+          {/* 角色选择 */}
           <Form.Item
-            name="captcha"
+            name="role"
             rules={[
               {
                 required: true,
-                message: '请输入验证码',
+                message: '请选择角色',
               },
             ]}
           >
-            <Row align="middle">
-              <Col span={18}>
-                <Input
-                  prefix={<BarcodeOutlined className="site-form-item-icon" />}
-                  placeholder="请输入验证码"
-                  value={loginInfo.captcha}
-                  onChange={(e) => updateInfo(e.target.value, 'captcha')}
-                />
-              </Col>
-              <Col span={4}>
-                <div
-                  className={styles.captchaImg}
-                  onClick={captchaClickHandle}
-                  dangerouslySetInnerHTML={{ __html: captcha }}
-                ></div>
-              </Col>
-            </Row>
+            <Select
+              onChange={(e) => updateInfo(e, 'role')}
+              options={[
+                { value: '1', label: '学生' },
+                { value: '2', label: '教学管理员' },
+              ]}
+            />
           </Form.Item>
-
-          {/*<Form.Item name="remember" className={styles.remember}>*/}
-          {/*    <Checkbox*/}
-          {/*        checked={loginInfo.remember}*/}
-          {/*        onChange={(e) => updateInfo(e.target.checked, 'remember')}*/}
-          {/*    >*/}
-          {/*        7天免登录*/}
-          {/*    </Checkbox>*/}
-          {/*</Form.Item>*/}
 
           <Form.Item>
             <Button
@@ -181,7 +128,7 @@ function PreLogin() {
               htmlType="submit"
               className={styles.loginBtn}
             >
-              登录
+              授权
             </Button>
           </Form.Item>
         </Form>

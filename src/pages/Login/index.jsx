@@ -1,4 +1,5 @@
 import AdminController from '@/services/admin';
+import { base64ToSvg } from '@/utils/format';
 import {
   BarcodeOutlined,
   CopyrightOutlined,
@@ -7,25 +8,25 @@ import {
 } from '@ant-design/icons';
 import { Button, Col, Form, Input, message, Row } from 'antd';
 import { useEffect, useState } from 'react';
-// 请求方法
-
-import { base64ToSvg } from '@/utils/format';
 import ReactCanvasNest from 'react-canvas-nest/src';
 import styles from './index.module.css';
 
 function Index() {
   const [captcha, setCaptcha] = useState(null);
   const [loginInfo, setLoginInfo] = useState({
-    loginId: '',
-    loginPwd: '',
+    accountId: '',
+    password: '',
     captcha: '',
-    remember: true,
   });
 
   useEffect(() => {
     getCaptcha();
   }, []);
 
+  /**
+   * 获取验证码并将其转换为 svg 格式
+   * @returns {Promise<void>}
+   */
   const getCaptcha = async () => {
     const result = await AdminController.getCaptcha();
     const svgCaptcha = base64ToSvg(result.data.captcha);
@@ -39,22 +40,11 @@ function Index() {
     const result = await AdminController.login(loginInfo);
     console.log(result);
     if (result.data) {
-      const adminInfo = result.data;
-      if (!adminInfo.data) {
-        // 账号密码不正确
-        message.error('账号或密码不正确');
-        captchaClickHandle();
-      } else if (!adminInfo.data.enabled) {
-        // 账号已经被禁用
-        message.warning('该账号已经被冻结，请联系管理员');
-        captchaClickHandle();
-      } else {
-        // 说明账号密码正确
-        // 存储 token
-        localStorage.setItem('adminToken', adminInfo.token);
-        // 跳转到后台管理系统首页
-        location.href = '/';
-      }
+      // 说明账号密码正确
+      // 存储 token
+      localStorage.setItem('loginToken', result.data.huebCookie);
+      // 跳转到后台管理系统首页
+      location.href = '/';
     } else {
       // 显示服务器返回的错误信息
       message.warning(result.msg);
@@ -69,7 +59,11 @@ function Index() {
     getCaptcha();
   }
 
-  // 用户填写内容时更新表单控件内容
+  /**
+   * 用户填写内容时更新表单控件内容
+   * @param newInfo
+   * @param key
+   */
   function updateInfo(newInfo, key) {
     const newLoginInfo = { ...loginInfo };
     if (typeof newInfo === 'string') {
@@ -102,7 +96,7 @@ function Index() {
         >
           {/* 输入账号 */}
           <Form.Item
-            name="username"
+            name="accountId"
             rules={[
               {
                 required: true,
@@ -113,8 +107,8 @@ function Index() {
             <Input
               prefix={<UserOutlined className="site-form-item-icon" />}
               placeholder="请输入账号"
-              value={loginInfo.loginId}
-              onChange={(e) => updateInfo(e.target.value, 'loginId')}
+              value={loginInfo.accountId}
+              onChange={(e) => updateInfo(e.target.value, 'accountId')}
             />
           </Form.Item>
 
@@ -132,8 +126,8 @@ function Index() {
               prefix={<LockOutlined className="site-form-item-icon" />}
               type="password"
               placeholder="请输入密码"
-              value={loginInfo.loginPwd}
-              onChange={(e) => updateInfo(e.target.value, 'loginPwd')}
+              value={loginInfo.password}
+              onChange={(e) => updateInfo(e.target.value, 'password')}
             />
           </Form.Item>
 
@@ -181,7 +175,7 @@ function Index() {
               htmlType="submit"
               className={styles.loginBtn}
             >
-              登录true
+              登录
             </Button>
           </Form.Item>
         </Form>

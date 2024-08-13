@@ -40,4 +40,14 @@ export default {
       },
     });
   },
+  'POST /api/student/huebImport': (req, res) => {
+    res.json({
+      code: 1,
+      msg: null,
+      data: {
+        huebCookie:
+          'webvpn_username=202222450342%7C1722482967%7Cbd755dc39ab21dc4bac1a8d4ac6c136935a6c58b;_webvpn_key=eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiMjAyMjIyNDUwMzQyIiwiZ3JvdXBzIjpbMV0sImlhdCI6MTcyMjQ4Mjk2NywiZXhwIjoxNzIyNTY5MzY3fQ.QnNH_sFoBi_p-6hCCvlvEkYmRwvGwZM6_q7tCAKI2_M;platformMultilingual=zh_CN;SERVERID=Server1;_astraeus_session=OVh0dFlpRzlHdTJ0T0NQV0RLc1N3MGNDUElrSUFQRVlaeWZIa1ZwaFlaYmN2VThxdENyOG1uZ0YvYWRsMDR1ZTZpYVQ3TnF1a2grSEV0RnVvWE5vT2xOZFBjdzJ4aEpTN2MwSEZWMVVqSGVvUFlUSzJ3RG1EZWZkcXR6dEtoQ0RHSmdOZW5reUYrZUhzZEtINks3RzBpWHdaVndObFpLWjRYOXN6a3M2MXgyMjk3YWJ3L256MGhNV050RVlPMG9FdU1OOUFCNEE0d3g4UFFxcDNnOTF5MDViR1JLZnlEMURtV1FpQkJjTndDK3B0WWtIZmpRajRvZnZBVHNYZnMrMlVSWkN3QzFoTjBOb3VTYlltVGZ5QmNPRTBJS3poRDUvMnRGamovMGY2bGxob016WmdPR05PSTVTUXFWeGt5ODUtLVN1K0xBRzVCOGR1bDJSbG8xaG9CVnc9PQ%3D%3D--6c5e0bdcf3f3ec270ab2c79b5e23f370dd852741;',
+      },
+    });
+  },
 };
