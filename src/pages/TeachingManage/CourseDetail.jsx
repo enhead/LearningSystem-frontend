@@ -1,73 +1,66 @@
-import { Switch, Table } from 'antd';
-import { useState } from 'react';
+import AdminController from '@/services/admin';
+import { Table } from 'antd';
+import { useEffect, useState } from 'react';
 const columns = [
   {
-    title: 'Full Name',
+    title: '课程名称',
     width: 100,
-    dataIndex: 'name',
-    key: 'name',
+    dataIndex: 'courseName',
+    key: 'courseName',
     fixed: 'left',
   },
   {
-    title: 'Age',
+    title: '教师姓名',
     width: 100,
-    dataIndex: 'age',
-    key: 'age',
-    fixed: 'left',
+    dataIndex: 'teacherName',
+    key: 'teacherName',
   },
   {
-    title: 'Column 1',
-    dataIndex: 'address',
-    key: '1',
+    title: '教学班级组成',
+    dataIndex: 'teachingClassComposition',
+    key: 'teachingClassComposition',
+    width: 200,
+  },
+  {
+    title: '课程性质',
+    dataIndex: 'courseNature',
+    key: 'courseNature',
     width: 150,
   },
   {
-    title: 'Column 2',
-    dataIndex: 'address',
-    key: '2',
+    title: '周次',
+    dataIndex: 'weekRange',
+    key: 'weekRange',
     width: 150,
   },
   {
-    title: 'Column 3',
-    dataIndex: 'address',
-    key: '3',
+    title: '节次',
+    dataIndex: 'classTime',
+    key: 'classTime',
     width: 150,
   },
   {
-    title: 'Column 4',
-    dataIndex: 'address',
-    key: '4',
+    title: '场地',
+    dataIndex: 'venueName',
+    key: 'venueName',
     width: 150,
   },
   {
-    title: 'Column 5',
-    dataIndex: 'address',
-    key: '5',
+    title: '星期',
+    dataIndex: 'dayOfWeek',
+    key: 'dayOfWeek',
     width: 150,
   },
   {
-    title: 'Column 6',
-    dataIndex: 'address',
-    key: '6',
+    title: '学时标记',
+    dataIndex: 'classHourMark',
+    key: 'classHourMark',
     width: 150,
   },
   {
-    title: 'Column 7',
-    dataIndex: 'address',
-    key: '7',
-    width: 150,
-  },
-  {
-    title: 'Column 8',
-    dataIndex: 'address',
-    key: '8',
-  },
-  {
-    title: 'Action',
-    key: 'operation',
-    fixed: 'right',
-    width: 100,
-    render: () => <a>action</a>,
+    title: '学分',
+    dataIndex: 'credit',
+    key: 'credit',
   },
 ];
 const data = [];
@@ -79,38 +72,53 @@ for (let i = 0; i < 100; i++) {
     address: `London Park no. ${i}`,
   });
 }
+
 const App = () => {
   const [fixedTop, setFixedTop] = useState(false);
+  const [courseDetailInfo, setCourseDetailInfo] = useState({
+    studentId: '202222450342',
+    courseSchedule: {
+      huebCourseScheduleJsonConverter: [
+        {
+          teachingClassId: '07D186AAC59CFF8BE0639FDA1EDE04E2',
+          rebuildMark: 0,
+          teacherName: '李海君',
+          teachingClassComposition:
+            '大数据22_1;计22_1;计22_2;软工22_1;软工22_2;网络22_1;网络22_2',
+          teachingClassName: '形势与政策4-0010',
+          courseNature: '必修',
+          weekRange: '5-8周',
+          classTime: '1-2节',
+          venueName: '北三教C122投影',
+          courseName: '形势与政策4',
+          dayOfWeek: '1',
+          teacherId: '199611273',
+          classHourMark: '理论',
+          credit: 0.25,
+          courseId: '80101713',
+        },
+      ],
+    },
+  });
+  const getCourseDetailInfo = async () => {
+    const result = await AdminController.getCourseDetailInfo();
+    console.log('=>(CourseDetail.jsx:85) result', result);
+    setCourseDetailInfo(result.data);
+  };
+  useEffect(() => {
+    getCourseDetailInfo();
+  }, []);
   return (
     <Table
       columns={columns}
-      dataSource={data}
+      dataSource={
+        courseDetailInfo.courseSchedule.huebCourseScheduleJsonConverter
+      }
       scroll={{
-        x: 1500,
+        x: 1400,
       }}
-      summary={() => (
-        <Table.Summary fixed={fixedTop ? 'top' : 'bottom'}>
-          <Table.Summary.Row>
-            <Table.Summary.Cell index={0} colSpan={2}>
-              <Switch
-                checkedChildren="Fixed Top"
-                unCheckedChildren="Fixed Top"
-                checked={fixedTop}
-                onChange={() => {
-                  setFixedTop(!fixedTop);
-                }}
-              />
-            </Table.Summary.Cell>
-            <Table.Summary.Cell index={2} colSpan={8}>
-              Scroll Context
-            </Table.Summary.Cell>
-            <Table.Summary.Cell index={10}>Fix Right</Table.Summary.Cell>
-          </Table.Summary.Row>
-        </Table.Summary>
-      )}
-      // antd site header height
       sticky={{
-        offsetHeader: 64,
+        offsetHeader: 44,
       }}
     />
   );

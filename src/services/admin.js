@@ -29,9 +29,16 @@ function getMajorTeachingPlanInfo() {
   });
 }
 
+function getCourseDetailInfo() {
+  return request('/api/student/getCourseScheduleOfStudent', {
+    method: 'GET',
+  });
+}
+
 export default {
   getCaptcha,
   preLogin,
   login,
   getMajorTeachingPlanInfo,
+  getCourseDetailInfo,
 };

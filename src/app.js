@@ -7,7 +7,7 @@ import { history } from 'umi';
 
 /**
  * 初始化数据 + 权限管理
- * @returns {Promise<void>} 返回初始化的数据 如用户信息权限等
+ * @returns {Promise<{name: string}>} 返回初始化的数据 如用户信息权限等
  */
 export async function getInitialState() {
   if (location.pathname === '/preLogin') {
@@ -63,7 +63,7 @@ export async function getInitialState() {
     }
     return result.data;
   }
-  return { name: 'xxx' };
+  return { nma: 'xxx' };
 }
 
 /**
