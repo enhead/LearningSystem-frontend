@@ -2,6 +2,8 @@
 
 // 全局初始化数据配置，用于 Layout 用户信息和权限初始化
 // 更多信息见文档：https://umijs.org/docs/api/runtime-config#getinitialstate
+import { message } from 'antd';
+
 /**
  * 初始化数据 + 权限管理
  * @returns {Promise<void>}
@@ -60,7 +62,7 @@ export async function getInitialState() {
   //     }
   //     return result.data;
   // }
-  return {};
+  return { name: 'xxx' };
 }
 
 export const layout = () => {
@@ -68,6 +70,10 @@ export const layout = () => {
     logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
     menu: {
       locale: false,
+    },
+    logout: () => {
+      location.href = '/preLogin';
+      message.success('退出成功');
     },
   };
 };

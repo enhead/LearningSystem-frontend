@@ -114,6 +114,7 @@ function PreLogin() {
             ]}
           >
             <Select
+              placeholder="请选择角色"
               onChange={(e) => updateInfo(e, 'role')}
               options={[
                 { value: '1', label: '学生' },
