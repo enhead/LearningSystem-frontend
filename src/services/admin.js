@@ -23,8 +23,15 @@ function login(loginInfo) {
   });
 }
 
+function getMajorTeachingPlanInfo() {
+  return request('/api/student/getMajorTeachingPlanInfo', {
+    method: 'GET',
+  });
+}
+
 export default {
   getCaptcha,
   preLogin,
   login,
+  getMajorTeachingPlanInfo,
 };

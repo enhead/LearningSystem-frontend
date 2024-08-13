@@ -1,222 +1,145 @@
-import { request } from '@@/plugin-request';
-import { ProTable, TableDropdown } from '@ant-design/pro-components';
-import { Button, Dropdown, Space, Tag } from 'antd';
-import { useRef } from 'react';
-// import {PlusOutlined, EllipsisOutlined} from "@ant-design/icons";
+import AdminController from '@/services/admin';
+import { Table } from 'antd';
+import { useEffect, useState } from 'react';
 
-export const waitTimePromise = async (time = 100) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(true);
-    }, time);
-  });
-};
-
-export const waitTime = async (time = 100) => {
-  await waitTimePromise(time);
-};
-
-const columns = [
+const items = [
   {
-    dataIndex: 'index',
-    valueType: 'indexBorder',
-    width: 48,
+    key: '1',
+    label: 'Action 1',
   },
   {
-    title: '标题',
-    dataIndex: 'title',
-    copyable: true,
-    ellipsis: true,
-    tooltip: '标题过长会自动收缩',
-    formItemProps: {
-      rules: [
-        {
-          required: true,
-          message: '此项为必填项',
-        },
-      ],
-    },
-  },
-  {
-    disable: true,
-    title: '状态',
-    dataIndex: 'state',
-    filters: true,
-    onFilter: true,
-    ellipsis: true,
-    valueType: 'select',
-    valueEnum: {
-      all: { text: '超长'.repeat(50) },
-      open: {
-        text: '未解决',
-        status: 'Error',
-      },
-      closed: {
-        text: '已解决',
-        status: 'Success',
-        disabled: true,
-      },
-      processing: {
-        text: '解决中',
-        status: 'Processing',
-      },
-    },
-  },
-  {
-    disable: true,
-    title: '标签',
-    dataIndex: 'labels',
-    search: false,
-    renderFormItem: (_, { defaultRender }) => {
-      return defaultRender(_);
-    },
-    render: (_, record) => (
-      <Space>
-        {record.labels.map(({ name, color }) => (
-          <Tag color={color} key={name}>
-            {name}
-          </Tag>
-        ))}
-      </Space>
-    ),
-  },
-  {
-    title: '创建时间',
-    key: 'showTime',
-    dataIndex: 'created_at',
-    valueType: 'date',
-    sorter: true,
-    hideInSearch: true,
-  },
-  {
-    title: '创建时间',
-    dataIndex: 'created_at',
-    valueType: 'dateRange',
-    hideInTable: true,
-    search: {
-      transform: (value) => {
-        return {
-          startTime: value[0],
-          endTime: value[1],
-        };
-      },
-    },
-  },
-  {
-    title: '操作',
-    valueType: 'option',
-    key: 'option',
-    render: (text, record, _, action) => [
-      <a
-        key="editable"
-        onClick={() => {
-          action?.startEditable?.(record.id);
-        }}
-      >
-        编辑
-      </a>,
-      <a href={record.url} target="_blank" rel="noopener noreferrer" key="view">
-        查看
-      </a>,
-      <TableDropdown
-        key="actionGroup"
-        onSelect={() => action?.reload()}
-        menus={[
-          { key: 'copy', name: '复制' },
-          { key: 'delete', name: '删除' },
-        ]}
-      />,
-    ],
+    key: '2',
+    label: 'Action 2',
   },
 ];
-
-export default () => {
-  const actionRef = useRef();
+const App = () => {
+  const expandedRowRender = () => {
+    const columns = [
+      {
+        title: '课程名称',
+        dataIndex: 'courseName',
+        key: 'courseName',
+      },
+      {
+        title: '学分\n',
+        dataIndex: 'credit',
+        key: 'credit',
+      },
+      {
+        title: '课程性质\n',
+        dataIndex: 'courseNature',
+        key: 'courseNature',
+      },
+      {
+        title: '课程标记',
+        dataIndex: 'courseType',
+        key: 'courseType',
+      },
+      {
+        title: '课程类别名称\n',
+        dataIndex: 'courseCategoryName',
+        key: 'courseCategoryName',
+      },
+      {
+        title: '实验总学时',
+        dataIndex: 'totalLabHours',
+        key: 'totalLabHours',
+      },
+      {
+        title: '理论总学时',
+        dataIndex: 'totalTheoryHours',
+        key: 'totalTheoryHours',
+      },
+      {
+        title: '建议修读学年\n',
+        dataIndex: 'suggestedYear',
+        key: 'suggestedYear',
+      },
+      {
+        title: '建议修读学期\n',
+        dataIndex: 'suggestedTerm',
+        key: 'suggestedTerm',
+      },
+    ];
+    const data = teachingPlanInfo.teachingPlanCourseInfoVO;
+    return <Table columns={columns} dataSource={data} pagination={false} />;
+  };
+  const columns = [
+    {
+      title: '教学执行计划信息ID',
+      dataIndex: 'teachingPlanInfoId',
+      key: 'teachingPlanInfoId',
+    },
+    {
+      title: '专业名',
+      dataIndex: 'majorName',
+      key: 'majorName',
+    },
+    {
+      title: '年级',
+      dataIndex: 'yearOfEntry',
+      key: 'yearOfEntry',
+    },
+    {
+      title: '课程数',
+      dataIndex: 'courseCount',
+      key: 'courseCount',
+    },
+    {
+      title: '学制',
+      dataIndex: 'educationSystem',
+      key: 'educationSystem',
+    },
+    {
+      title: '最低学分',
+      dataIndex: 'minimumCredits',
+      key: 'minimumCredits',
+    },
+  ];
+  const data = [
+    {
+      teachingPlanInfoId: '20224551',
+      majorName: '软件工程',
+      yearOfEntry: '2022',
+      courseCount: 69,
+      educationSystem: 4,
+      minimumCredits: 160,
+    },
+  ];
+  const [teachingPlanInfo, setTeachingPlanInfo] = useState({
+    teachingPlanInfoId: '20224551',
+    majorName: '软件工程',
+    yearOfEntry: '2022',
+    courseCount: 69,
+    educationSystem: 4,
+    minimumCredits: 160,
+    teachingPlanCourseInfoVO: [],
+  });
+  /**
+   * 获取教学计划信息
+   * @returns {Promise<void>}
+   */
+  const getTeachingPlan = async () => {
+    const result = await AdminController.getMajorTeachingPlanInfo();
+    const newTeachingPlanInfo = result?.data;
+    console.log('=>(index.jsx:150) newTeachingPlanInfo', newTeachingPlanInfo);
+    setTeachingPlanInfo(newTeachingPlanInfo);
+  };
+  useEffect(() => {
+    getTeachingPlan();
+  }, []);
   return (
-    <ProTable
-      columns={columns}
-      actionRef={actionRef}
-      cardBordered
-      request={async (params, sort, filter) => {
-        console.log(sort, filter);
-        await waitTime(2000);
-        return request('https://proapi.azurewebsites.net/github/issues', {
-          params,
-        });
-      }}
-      editable={{
-        type: 'multiple',
-      }}
-      columnsState={{
-        persistenceKey: 'pro-table-singe-demos',
-        persistenceType: 'localStorage',
-        defaultValue: {
-          option: { fixed: 'right', disable: true },
-        },
-        onChange(value) {
-          console.log('value: ', value);
-        },
-      }}
-      rowKey="id"
-      search={{
-        labelWidth: 'auto',
-      }}
-      options={{
-        setting: {
-          listsHeight: 400,
-        },
-      }}
-      form={{
-        // 由于配置了 transform，提交的参数与定义的不同这里需要转化一下
-        syncToUrl: (values, type) => {
-          if (type === 'get') {
-            return {
-              ...values,
-              created_at: [values.startTime, values.endTime],
-            };
-          }
-          return values;
-        },
-      }}
-      pagination={{
-        pageSize: 5,
-        onChange: (page) => console.log(page),
-      }}
-      dateFormatter="string"
-      headerTitle="教学计划"
-      toolBarRender={() => [
-        <Button
-          key="button"
-          // icon={<PlusOutlined />}
-          onClick={() => {
-            actionRef.current?.reload();
-          }}
-          type="primary"
-        >
-          新建
-        </Button>,
-        <Dropdown
-          key="menu"
-          menu={{
-            items: [
-              {
-                label: '1st item',
-                key: '1',
-              },
-              {
-                label: '2nd item',
-                key: '2',
-              },
-              {
-                label: '3rd item',
-                key: '3',
-              },
-            ],
-          }}
-        >
-          <Button>更多{/*<EllipsisOutlined/>*/}</Button>
-        </Dropdown>,
-      ]}
-    />
+    <>
+      <Table
+        columns={columns}
+        expandable={{
+          expandedRowRender, // 额外的展开行
+          defaultExpandAllRows: true, // 默认展开所有行
+        }}
+        dataSource={data}
+        size="middle"
+      />
+    </>
   );
 };
+export default App;
