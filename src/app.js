@@ -67,19 +67,26 @@ export async function getInitialState() {
 }
 
 /**
- * 登出
+ * 布局
  * @returns {{logout: logout, logo: string, menu: {locale: boolean}}}
  */
 export const layout = () => {
   return {
     logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
     menu: {
-      locale: false,
+      locale: false, // 菜单是否显示国际化
     },
     logout: () => {
       location.href = '/preLogin';
       message.success('退出成功');
     },
+    layout: 'side', // 布局方式 有 side, top, mix 三种
+    // splitMenus: true, // 是否分割菜单 使用了 mix 才会生效
+    // avatarProps: {
+    //     // src: initialState?.avatar,  //右上角头像
+    //     // title: initialState?.name || '用户',  // 右上角头像的 title
+    //     // render: () => {} // 自定义头像渲染方式和内容
+    // },
   };
 };
 

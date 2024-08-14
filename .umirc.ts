@@ -7,7 +7,8 @@ export default defineConfig({
   initialState: {},
   request: {},
   layout: {
-    title: 'smart-learning',
+    title: 'smart-learning-station',
+    hideInBreadcrumb: false, // 是否隐藏面包屑
   },
   routes: [
     {

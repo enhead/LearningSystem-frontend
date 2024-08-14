@@ -1,6 +1,7 @@
 import AdminController from '@/services/admin';
 import { Table } from 'antd';
 import { useEffect, useState } from 'react';
+
 const columns = [
   {
     title: '课程名称',
