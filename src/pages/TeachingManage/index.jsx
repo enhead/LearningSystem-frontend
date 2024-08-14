@@ -1,5 +1,5 @@
 import AdminController from '@/services/admin';
-import { Table } from 'antd';
+import { Badge, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
 const items = [
@@ -16,49 +16,67 @@ const App = () => {
   const expandedRowRender = () => {
     const columns = [
       {
-        title: '课程名称',
-        dataIndex: 'courseName',
-        key: 'courseName',
-      },
-      {
-        title: '学分\n',
-        dataIndex: 'credit',
-        key: 'credit',
-      },
-      {
-        title: '课程性质\n',
-        dataIndex: 'courseNature',
-        key: 'courseNature',
-      },
-      {
         title: '课程标记',
         dataIndex: 'courseType',
         key: 'courseType',
+        align: 'center',
+        render: (text) => <Badge count={text} color="#d9d9d9"></Badge>,
       },
       {
-        title: '课程类别名称\n',
+        title: '课程名称',
+        dataIndex: 'courseName',
+        key: 'courseName',
+        width: '20%',
+      },
+      {
+        title: '课程类别名称',
         dataIndex: 'courseCategoryName',
         key: 'courseCategoryName',
+        // todo 根据课程类别名称展示不同的徽标
+        render: (text) => <Badge status="success" text={text} />,
+      },
+      {
+        title: '学分',
+        dataIndex: 'credit',
+        key: 'credit',
+        align: 'center',
+        render: (text) => <Tag color="magenta">{text}</Tag>,
+      },
+      {
+        title: '课程性质',
+        dataIndex: 'courseNature',
+        key: 'courseNature',
+        align: 'center',
+        // todo 根据课程类别名称展示不同的徽标
+        render: (text) => <Badge status="success" text={text} />,
       },
       {
         title: '实验总学时',
         dataIndex: 'totalLabHours',
         key: 'totalLabHours',
+        render: (text) => <Tag>{text}</Tag>,
+        align: 'center',
       },
       {
         title: '理论总学时',
         dataIndex: 'totalTheoryHours',
         key: 'totalTheoryHours',
+        render: (text) => <Tag>{text}</Tag>,
+        align: 'center',
       },
       {
-        title: '建议修读学年\n',
+        title: '建议修读学年',
         dataIndex: 'suggestedYear',
         key: 'suggestedYear',
+        render: (text) => <Tag color="geekblue">{text}</Tag>,
+        align: 'center',
       },
       {
-        title: '建议修读学期\n',
+        title: '建议修读学期',
         dataIndex: 'suggestedTerm',
         key: 'suggestedTerm',
+        render: (text) => <Tag color="gold">{text}</Tag>,
+        align: 'center',
       },
     ];
     const data = teachingPlanInfo.teachingPlanCourseInfoVO;
