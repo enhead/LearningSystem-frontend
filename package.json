@@ -17,6 +17,7 @@
     "@ant-design/pro-components": "^2.7.15",
     "@umijs/max": "^4.3.12",
     "antd": "^5.4.0",
+    "echarts": "^5.5.1",
     "react": "^18.3.1",
     "react-canvas-nest": "^1.1.1"
   },

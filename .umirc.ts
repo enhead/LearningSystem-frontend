@@ -8,7 +8,7 @@ export default defineConfig({
   request: {},
   layout: {
     title: 'smart-learning-station',
-    hideInBreadcrumb: false, // 是否隐藏面包屑
+    hideInBreadcrumb: false, // 是否隐藏面包屑 需配合 PageContainer 使用
   },
   routes: [
     {
@@ -37,6 +37,12 @@ export default defineConfig({
           component: './TeachingManage/CourseDetail',
         },
       ],
+    },
+    {
+      name: '学科图谱',
+      path: '/KnowledgeGraph',
+      icon: 'ProfileOutlined',
+      component: './KnowledgeGraph',
     },
     {
       path: '/', // 嵌套路由外面的组件会覆盖内部的组件
