@@ -12,13 +12,6 @@ import { useEffect, useState } from 'react';
 export default () => {
   const [total, setTotal] = useState(0);
   const [scoreList, setScoreList] = useState([]);
-  const getScoreInfo = async () => {
-    console.log(queryData);
-    const result = await AdminController.getScoreInfoAPI(queryData);
-    console.log('=>(index.jsx:11) result', result);
-    setScoreList(result.data.records);
-    setTotal(result.data.total);
-  };
   const [queryData, setQueryData] = useState({
     schoolYear: '2022',
     term: '1',
@@ -29,6 +22,25 @@ export default () => {
       sortOrder: '',
     },
   });
+
+  const getScoreInfo = async () => {
+    console.log(queryData);
+    const result = await AdminController.getScoreInfoAPI(queryData);
+    console.log('=>(index.jsx:11) result', result);
+    // 如果有排序条件
+    if (queryData.queryModel.sortOrder) {
+      const newSortList = result.data.records.sort((query1, query2) => {
+        if (queryData.queryModel.sortOrder === 'asc') {
+          return query1.grade - query2.grade;
+        } else {
+          return query2.grade - query1.grade;
+        }
+      });
+      setScoreList(newSortList);
+    }
+    setScoreList(result.data.records);
+    setTotal(result.data.total);
+  };
 
   useEffect(() => {
     getScoreInfo();
@@ -92,11 +104,11 @@ export default () => {
           options={[
             {
               value: 'asc',
-              label: '升序',
+              label: '成绩升序',
             },
             {
               value: 'desc',
-              label: '降序',
+              label: '成绩降序',
             },
           ]}
         />
