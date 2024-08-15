@@ -39,9 +39,15 @@ export default defineConfig({
       ],
     },
     {
+      name: '成绩管理',
+      path: '/ScoreManage',
+      icon: 'ProfileOutlined',
+      component: './ScoreManage',
+    },
+    {
       name: '学科图谱',
       path: '/KnowledgeGraph',
-      icon: 'ProfileOutlined',
+      icon: 'PieChartOutlined',
       component: './KnowledgeGraph',
     },
     {
