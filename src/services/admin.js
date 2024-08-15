@@ -35,10 +35,18 @@ function getCourseDetailInfo() {
   });
 }
 
+function getScoreInfoAPI(data) {
+  return request('/api/student/getCourseGrade', {
+    method: 'GET',
+    params: data,
+  });
+}
+
 export default {
   getCaptcha,
   preLogin,
   login,
   getMajorTeachingPlanInfo,
   getCourseDetailInfo,
+  getScoreInfoAPI,
 };

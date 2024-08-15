@@ -1,3 +1,4 @@
+import AdminController from '@/services/admin';
 import {
   ProDescriptions,
   ProFormDatePicker,
@@ -5,7 +6,6 @@ import {
   ProFormText,
   QueryFilter,
 } from '@ant-design/pro-components';
-import { request } from '@umijs/max';
 import { Card, Pagination, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
@@ -13,25 +13,26 @@ export default () => {
   const [total, setTotal] = useState(0);
   const [scoreList, setScoreList] = useState([]);
   const getScoreInfo = async () => {
-    const result = await request('/api/student/getCourseGrade');
+    console.log(queryData);
+    const result = await AdminController.getScoreInfoAPI(queryData);
     console.log('=>(index.jsx:11) result', result);
     setScoreList(result.data.records);
     setTotal(result.data.total);
   };
   const [queryData, setQueryData] = useState({
     schoolYear: '2022',
-    term: '',
-    courseNature: '',
+    term: '1',
+    courseNature: '必修',
     queryModel: {
-      pageNum: 0,
-      pageSize: 0,
+      pageNum: 1,
+      pageSize: 5,
       sortOrder: '',
     },
   });
 
   useEffect(() => {
     getScoreInfo();
-  }, []);
+  }, [queryData]);
   return (
     <>
       <QueryFilter layout="vertical">
@@ -40,24 +41,25 @@ export default () => {
           value={queryData.schoolYear}
           fieldProps={{ picker: 'year', format: 'YYYY' }}
           label="学年"
-          onChange={(value) => {
-            setQueryData({ ...queryData, schoolYear: value });
+          onChange={(data, dataString) => {
+            // data 是日期原始值对象，dataString 是格式化后的字符串
+            setQueryData({ ...queryData, schoolYear: dataString });
           }}
         />
         <ProFormText
           name="term"
           label="学期"
           value={queryData.term}
-          onChange={(value) => {
-            setQueryData({ ...queryData, term: value });
+          onChange={(e) => {
+            setQueryData({ ...queryData, term: e.target.value });
           }}
         />
         <ProFormRadio.Group
           name="courseNature"
           label="课程性质"
           value={queryData.courseNature}
-          onChange={(value) => {
-            setQueryData({ ...queryData, courseNature: value });
+          onChange={(e) => {
+            setQueryData({ ...queryData, courseNature: e.target.value });
           }}
           options={[
             {
@@ -78,10 +80,13 @@ export default () => {
           name="sortOrder"
           label="排序方式"
           value={queryData.queryModel.sortOrder}
-          onChange={(value) => {
+          onChange={(e) => {
             setQueryData({
               ...queryData,
-              queryModel: { ...queryData.queryModel, sortOrder: value },
+              queryModel: {
+                ...queryData.queryModel,
+                sortOrder: e.target.value,
+              },
             });
           }}
           options={[
@@ -155,6 +160,16 @@ export default () => {
         showTotal={(total, range) => <Tag>一共 {total} 条数据</Tag>}
         defaultPageSize={queryData.queryModel.pageSize}
         defaultCurrent={queryData.queryModel.pageNum}
+        onChange={(page, pageSize) => {
+          setQueryData({
+            ...queryData,
+            queryModel: {
+              ...queryData.queryModel,
+              pageNum: page,
+              pageSize: pageSize,
+            },
+          });
+        }}
       />
     </>
   );
