@@ -1,6 +1,12 @@
-import { ProDescriptions } from '@ant-design/pro-components';
+import {
+  ProDescriptions,
+  ProFormDatePicker,
+  ProFormRadio,
+  ProFormText,
+  QueryFilter,
+} from '@ant-design/pro-components';
 import { request } from '@umijs/max';
-import { Card } from 'antd';
+import { Card, Pagination, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
 export default () => {
@@ -12,12 +18,84 @@ export default () => {
     setScoreList(result.data.records);
     setTotal(result.data.total);
   };
+  const [queryData, setQueryData] = useState({
+    schoolYear: '2022',
+    term: '',
+    courseNature: '',
+    queryModel: {
+      pageNum: 0,
+      pageSize: 0,
+      sortOrder: '',
+    },
+  });
 
   useEffect(() => {
     getScoreInfo();
   }, []);
   return (
     <>
+      <QueryFilter layout="vertical">
+        <ProFormDatePicker
+          name="schoolYear"
+          value={queryData.schoolYear}
+          fieldProps={{ picker: 'year', format: 'YYYY' }}
+          label="学年"
+          onChange={(value) => {
+            setQueryData({ ...queryData, schoolYear: value });
+          }}
+        />
+        <ProFormText
+          name="term"
+          label="学期"
+          value={queryData.term}
+          onChange={(value) => {
+            setQueryData({ ...queryData, term: value });
+          }}
+        />
+        <ProFormRadio.Group
+          name="courseNature"
+          label="课程性质"
+          value={queryData.courseNature}
+          onChange={(value) => {
+            setQueryData({ ...queryData, courseNature: value });
+          }}
+          options={[
+            {
+              value: '必修',
+              label: '必修',
+            },
+            {
+              value: '限选',
+              label: '限选',
+            },
+            {
+              value: '任选',
+              label: '任选',
+            },
+          ]}
+        />
+        <ProFormRadio.Group
+          name="sortOrder"
+          label="排序方式"
+          value={queryData.queryModel.sortOrder}
+          onChange={(value) => {
+            setQueryData({
+              ...queryData,
+              queryModel: { ...queryData.queryModel, sortOrder: value },
+            });
+          }}
+          options={[
+            {
+              value: 'asc',
+              label: '升序',
+            },
+            {
+              value: 'desc',
+              label: '降序',
+            },
+          ]}
+        />
+      </QueryFilter>
       {scoreList.map((item) => (
         // eslint-disable-next-line react/jsx-key
         <Card>
@@ -69,6 +147,15 @@ export default () => {
           </ProDescriptions>
         </Card>
       ))}
+      <Pagination
+        style={{ marginTop: 20 }}
+        total={total}
+        align="end"
+        showSizeChanger
+        showTotal={(total, range) => <Tag>一共 {total} 条数据</Tag>}
+        defaultPageSize={queryData.queryModel.pageSize}
+        defaultCurrent={queryData.queryModel.pageNum}
+      />
     </>
   );
 };
