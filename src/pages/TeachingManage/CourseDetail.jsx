@@ -1,5 +1,5 @@
 import AdminController from '@/services/admin';
-import { Table } from 'antd';
+import { ProTable } from '@ant-design/pro-components';
 import { useEffect, useState } from 'react';
 
 const columns = [
@@ -17,7 +17,7 @@ const columns = [
     key: 'teacherName',
   },
   {
-    title: '教学班级组成',
+    title: '教学班组成',
     dataIndex: 'teachingClassComposition',
     key: 'teachingClassComposition',
     width: 200,
@@ -110,7 +110,7 @@ const App = () => {
     getCourseDetailInfo();
   }, []);
   return (
-    <Table
+    <ProTable
       columns={columns}
       dataSource={
         courseDetailInfo.courseSchedule.huebCourseScheduleJsonConverter
