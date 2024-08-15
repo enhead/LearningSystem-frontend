@@ -13,6 +13,42 @@ const items = [
   },
 ];
 const App = () => {
+  /**
+   * 根据课程性质标记展示对应的颜色
+   * @param text
+   */
+  const courseNatureBadge = (text) => {
+    if (text === '必修') {
+      return 'success';
+    } else if (text === '任选') {
+      return 'processing';
+    } else {
+      return 'warning';
+    }
+  };
+  /**
+   * 根据课程类别名称标记展示对应的颜色
+   * @param text
+   */
+  const courseCategoryNameBadge = (text) => {
+    if (text === '全校基础课') {
+      return 'pink';
+    } else if (text === '学科基础课') {
+      return 'geekblue';
+    } else if (text === '公共基础课') {
+      return 'orange';
+    } else if (text === '其他课类') {
+      return 'green';
+    } else if (text === '任意选修课') {
+      return 'cyan';
+    } else if (text === '专业基础课') {
+      return 'blue';
+    } else if (text === '专业课') {
+      return 'purple';
+    } else {
+      return 'lime';
+    }
+  };
   const expandedRowRender = () => {
     const columns = [
       {
@@ -32,8 +68,9 @@ const App = () => {
         title: '课程类别名称',
         dataIndex: 'courseCategoryName',
         key: 'courseCategoryName',
-        // todo 根据课程类别名称展示不同的徽标
-        render: (text) => <Badge status="success" text={text} />,
+        render: (text) => (
+          <Badge color={courseCategoryNameBadge(text)} text={text} />
+        ),
       },
       {
         title: '学分',
@@ -47,8 +84,9 @@ const App = () => {
         dataIndex: 'courseNature',
         key: 'courseNature',
         align: 'center',
-        // todo 根据课程类别名称展示不同的徽标
-        render: (text) => <Badge status="success" text={text} />,
+        render: (text) => (
+          <Badge status={courseNatureBadge(text)} text={text} />
+        ),
       },
       {
         title: '实验总学时',
