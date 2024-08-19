@@ -1,11 +1,11 @@
 import avatar from '@/assets/images/avatar.png';
 import Base from '@/pages/Home/components/Base';
+import { UpCircleOutlined } from '@ant-design/icons';
 import { PageContainer } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-layout';
-import { Avatar, Badge, Button, Tag } from 'antd';
+import { Avatar, Badge, Tag } from 'antd';
 import { useState } from 'react';
 import DemoBar from './Charts/DemoBar';
-import DemoColumn from './Charts/DemoColumn';
 import DemoLine from './Charts/DemoLine';
 import DemoPie from './Charts/DemoPie';
 import Calender from './components/Calender';
@@ -22,6 +22,12 @@ function HomePage() {
       </div>
     );
   };
+  /**
+   * 页面回到顶部
+   */
+  const toTop = () => {
+    window.scrollTo(0, 0);
+  };
   return (
     <>
       <PageContainer
@@ -32,7 +38,7 @@ function HomePage() {
             key: 'base',
           },
           {
-            tab: '详细信息',
+            tab: '其他信息',
             key: 'info',
           },
           {
@@ -49,37 +55,28 @@ function HomePage() {
           </Badge>
         }
         footer={[
-          <Button key="rest">重置</Button>,
-          <Button key="submit" type="primary">
-            提交
-          </Button>,
+          // eslint-disable-next-line react/jsx-key
+          <Avatar
+            onClick={toTop}
+            style={{
+              backgroundColor: '#1677ff',
+              cursor: 'pointer',
+            }}
+            icon={<UpCircleOutlined />}
+          ></Avatar>,
         ]}
       >
         {tabKey === 'info' && (
           <div className={styles.container}>
-            {/* 第一行 */}
-            <div className={styles.wrapper}>
-              <div className={styles}>
+            <div className={styles.firstLine}>
+              <div>
                 <DemoPie />
               </div>
-              <div className={styles}>
-                <DemoPie />
-              </div>
-              <div className={styles}>
-                <DemoPie />
-              </div>
-            </div>
-            {/* 第二行 */}
-            <div className={styles.wrapper}>
-              <DemoLine />
-            </div>
-            {/* 第三行 */}
-            <div className={styles.wrapper}>
-              <div className={styles}>
+              <div>
                 <DemoBar />
               </div>
-              <div className={styles}>
-                <DemoColumn />
+              <div>
+                <DemoLine />
               </div>
             </div>
           </div>

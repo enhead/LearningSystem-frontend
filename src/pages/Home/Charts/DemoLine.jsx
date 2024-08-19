@@ -1,243 +1,238 @@
-import { Line } from '@ant-design/charts';
+import { Line } from '@ant-design/plots';
+import { Tag } from 'antd';
+
 const DemoLine = () => {
   const data = [
     {
-      date: '2018/8/1',
-      type: 'download',
+      date: '2024/8/1',
+      type: '期末成绩',
       value: 4623,
     },
     {
-      date: '2018/8/1',
-      type: 'register',
+      date: '2024/8/1',
+      type: '平时成绩',
       value: 2208,
     },
     {
-      date: '2018/8/1',
-      type: 'bill',
+      date: '2024/8/1',
+      type: '实验成绩',
       value: 182,
     },
     {
-      date: '2018/8/2',
-      type: 'download',
+      date: '2024/8/2',
+      type: '期末成绩',
       value: 6145,
     },
     {
-      date: '2018/8/2',
-      type: 'register',
+      date: '2024/8/2',
+      type: '平时成绩',
       value: 2016,
     },
     {
-      date: '2018/8/2',
-      type: 'bill',
+      date: '2024/8/2',
+      type: '实验成绩',
       value: 257,
     },
     {
-      date: '2018/8/3',
-      type: 'download',
+      date: '2024/8/3',
+      type: '期末成绩',
       value: 508,
     },
     {
-      date: '2018/8/3',
-      type: 'register',
+      date: '2024/8/3',
+      type: '平时成绩',
       value: 2916,
     },
     {
-      date: '2018/8/3',
-      type: 'bill',
+      date: '2024/8/3',
+      type: '实验成绩',
       value: 289,
     },
     {
-      date: '2018/8/4',
-      type: 'download',
+      date: '2024/8/4',
+      type: '期末成绩',
       value: 6268,
     },
     {
-      date: '2018/8/4',
-      type: 'register',
+      date: '2024/8/4',
+      type: '平时成绩',
       value: 4512,
     },
     {
-      date: '2018/8/4',
-      type: 'bill',
+      date: '2024/8/4',
+      type: '实验成绩',
       value: 428,
     },
     {
-      date: '2018/8/5',
-      type: 'download',
+      date: '2024/8/5',
+      type: '期末成绩',
       value: 6411,
     },
     {
-      date: '2018/8/5',
-      type: 'register',
+      date: '2024/8/5',
+      type: '平时成绩',
       value: 8281,
     },
     {
-      date: '2018/8/5',
-      type: 'bill',
+      date: '2024/8/5',
+      type: '实验成绩',
       value: 619,
     },
     {
-      date: '2018/8/6',
-      type: 'download',
+      date: '2024/8/6',
+      type: '期末成绩',
       value: 1890,
     },
     {
-      date: '2018/8/6',
-      type: 'register',
+      date: '2024/8/6',
+      type: '平时成绩',
       value: 2008,
     },
     {
-      date: '2018/8/6',
-      type: 'bill',
+      date: '2024/8/6',
+      type: '实验成绩',
       value: 87,
     },
     {
-      date: '2018/8/7',
-      type: 'download',
+      date: '2024/8/7',
+      type: '期末成绩',
       value: 4251,
     },
     {
-      date: '2018/8/7',
-      type: 'register',
+      date: '2024/8/7',
+      type: '平时成绩',
       value: 1963,
     },
     {
-      date: '2018/8/7',
-      type: 'bill',
+      date: '2024/8/7',
+      type: '实验成绩',
       value: 706,
     },
     {
-      date: '2018/8/8',
-      type: 'download',
+      date: '2024/8/8',
+      type: '期末成绩',
       value: 2978,
     },
     {
-      date: '2018/8/8',
-      type: 'register',
+      date: '2024/8/8',
+      type: '平时成绩',
       value: 2367,
     },
     {
-      date: '2018/8/8',
-      type: 'bill',
+      date: '2024/8/8',
+      type: '实验成绩',
       value: 387,
     },
     {
-      date: '2018/8/9',
-      type: 'download',
+      date: '2024/8/9',
+      type: '期末成绩',
       value: 3880,
     },
     {
-      date: '2018/8/9',
-      type: 'register',
+      date: '2024/8/9',
+      type: '平时成绩',
       value: 2956,
     },
     {
-      date: '2018/8/9',
-      type: 'bill',
+      date: '2024/8/9',
+      type: '实验成绩',
       value: 488,
     },
     {
-      date: '2018/8/10',
-      type: 'download',
+      date: '2024/8/10',
+      type: '期末成绩',
       value: 3606,
     },
     {
-      date: '2018/8/10',
-      type: 'register',
+      date: '2024/8/10',
+      type: '平时成绩',
       value: 678,
     },
     {
-      date: '2018/8/10',
-      type: 'bill',
+      date: '2024/8/10',
+      type: '实验成绩',
       value: 507,
     },
     {
-      date: '2018/8/11',
-      type: 'download',
+      date: '2024/8/11',
+      type: '期末成绩',
       value: 4311,
     },
     {
-      date: '2018/8/11',
-      type: 'register',
+      date: '2024/8/11',
+      type: '平时成绩',
       value: 3188,
     },
     {
-      date: '2018/8/11',
-      type: 'bill',
+      date: '2024/8/11',
+      type: '实验成绩',
       value: 548,
     },
     {
-      date: '2018/8/12',
-      type: 'download',
+      date: '2024/8/12',
+      type: '期末成绩',
       value: 4116,
     },
     {
-      date: '2018/8/12',
-      type: 'register',
+      date: '2024/8/12',
+      type: '平时成绩',
       value: 3491,
     },
     {
-      date: '2018/8/12',
-      type: 'bill',
+      date: '2024/8/12',
+      type: '实验成绩',
       value: 456,
     },
     {
-      date: '2018/8/13',
-      type: 'download',
+      date: '2024/8/13',
+      type: '期末成绩',
       value: 6419,
     },
     {
-      date: '2018/8/13',
-      type: 'register',
+      date: '2024/8/13',
+      type: '平时成绩',
       value: 2852,
     },
     {
-      date: '2018/8/13',
-      type: 'bill',
+      date: '2024/8/13',
+      type: '实验成绩',
       value: 689,
     },
     {
-      date: '2018/8/14',
-      type: 'download',
+      date: '2024/8/14',
+      type: '期末成绩',
       value: 1643,
     },
     {
-      date: '2018/8/14',
-      type: 'register',
+      date: '2024/8/14',
+      type: '平时成绩',
       value: 4788,
     },
     {
-      date: '2018/8/14',
-      type: 'bill',
+      date: '2024/8/14',
+      type: '实验成绩',
       value: 280,
     },
     {
-      date: '2018/8/15',
-      type: 'download',
+      date: '2024/8/15',
+      type: '期末成绩',
       value: 445,
     },
     {
-      date: '2018/8/15',
-      type: 'register',
+      date: '2024/8/15',
+      type: '平时成绩',
       value: 4319,
     },
     {
-      date: '2018/8/15',
-      type: 'bill',
+      date: '2024/8/15',
+      type: '实验成绩',
       value: 176,
     },
   ];
   const config = {
-    title: {
-      visible: true,
-      text: '多折线图',
-    },
-    description: {
-      visible: true,
-      text: '通过回调函数指定折线颜色',
-    },
     padding: 'auto',
     forceFit: true,
+    width: 1150,
     data,
     xField: 'date',
     yField: 'value',
@@ -252,10 +247,23 @@ const DemoLine = () => {
     },
     seriesField: 'type',
     color: (d) => {
-      return d === 'register' ? '#93D072' : '#2D71E7';
+      return d === '平时成绩' ? '#93D072' : '#2D71E7';
     },
     responsive: true,
   };
-  return <Line {...config} />;
+  return (
+    <>
+      <h3 style={{ paddingLeft: '10px' }}>学分预警</h3>
+      <Tag
+        style={{
+          marginLeft: '10px',
+          flexWrap: 'wrap',
+        }}
+      >
+        学校会通过一定的机制来监测学生的学分进度，并在必要时向学生发出预警，提醒他们注意自己的学业进度，采取措施以避免延迟毕业。
+      </Tag>
+      <Line {...config} />
+    </>
+  );
 };
 export default DemoLine;

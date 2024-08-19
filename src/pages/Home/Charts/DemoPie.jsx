@@ -3,52 +3,46 @@ import { Pie } from '@ant-design/plots';
 const DemoPie = () => {
   const data = [
     {
-      type: '分类一',
+      type: '软件工程',
       value: 27,
     },
     {
-      type: '分类二',
+      type: '计算机科学与技术',
       value: 25,
     },
     {
-      type: '分类三',
+      type: '数据科学与大数据技术',
       value: 18,
     },
     {
-      type: '分类四',
+      type: '网络工程',
       value: 15,
     },
     {
-      type: '分类五',
-      value: 10,
-    },
-    {
       type: '其他',
-      value: 5,
+      value: 15,
     },
   ];
   const config = {
-    appendPadding: 10,
+    forceFit: true,
     data,
     angleField: 'value',
     colorField: 'type',
     radius: 0.9,
+    width: 500,
+    height: 300,
     label: {
+      visible: true,
       type: 'inner',
-      offset: '-30%',
-      content: ({ percent }) => `${(percent * 100).toFixed(0)}%`,
-      style: {
-        fontSize: 14,
-        textAlign: 'center',
-      },
     },
-    interactions: [
-      {
-        type: 'element-active',
-      },
-    ],
   };
-  return <Pie {...config} />;
+  return (
+    <>
+      <h3 style={{ paddingLeft: '10px' }}>专业分布</h3>
+      <div></div>
+      <Pie {...config} />
+    </>
+  );
 };
 
 export default DemoPie;

@@ -3,36 +3,55 @@ import { Bar } from '@ant-design/plots';
 const DemoBar = () => {
   const data = [
     {
-      year: '1951 年',
-      value: 38,
+      number: '23',
+      type: '全校基础课',
     },
     {
-      year: '1952 年',
-      value: 52,
+      number: '16',
+      type: '公共基础课',
     },
     {
-      year: '1956 年',
-      value: 61,
+      number: '41',
+      type: '学科基础课',
     },
     {
-      year: '1957 年',
-      value: 145,
+      number: '23',
+      type: '专业基础课',
     },
     {
-      year: '1958 年',
-      value: 48,
+      number: '32',
+      type: '专业课',
+    },
+    {
+      number: '43',
+      type: '专业选修课',
+    },
+    {
+      number: '28',
+      type: '任意选修课',
+    },
+    {
+      number: '65',
+      type: '其他类课',
     },
   ];
   const config = {
+    height: 300,
+    width: 600,
     data,
-    xField: 'value',
-    yField: 'year',
-    seriesField: 'year',
-    legend: {
-      position: 'top-left',
+    xField: 'type',
+    yField: 'number',
+    conversionTag: {
+      visible: true,
     },
   };
-  return <Bar {...config} />;
+  return (
+    <>
+      <div style={{ paddingLeft: '10px' }}>
+        <h3>课程类型</h3>
+        <Bar {...config} />
+      </div>
+    </>
+  );
 };
-
 export default DemoBar;
