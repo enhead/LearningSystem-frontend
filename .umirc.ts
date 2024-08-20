@@ -45,10 +45,22 @@ export default defineConfig({
       component: './ScoreManage',
     },
     {
-      name: '学科图谱',
+      name: '知识图谱',
       path: '/KnowledgeGraph',
       icon: 'PieChartOutlined',
       component: './KnowledgeGraph',
+    },
+    {
+      name: '行为监测',
+      path: '/BehaviorMonitor',
+      icon: 'SafetyCertificateOutlined',
+      component: './BehaviorMonitor',
+    },
+    {
+      name: '智慧课堂',
+      path: '/SmartClassroom',
+      icon: 'DesktopOutlined',
+      component: './SmartClassroom',
     },
     {
       path: '/', // 嵌套路由外面的组件会覆盖内部的组件
