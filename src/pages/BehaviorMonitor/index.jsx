@@ -30,7 +30,7 @@ const items = [
   },
   {
     key: 'sub4',
-    label: '案例四：趴着',
+    label: '案例四：睡觉',
     icon: <FrownOutlined />,
   },
   {
