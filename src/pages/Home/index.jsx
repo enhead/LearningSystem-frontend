@@ -8,8 +8,6 @@ import { useState } from 'react';
 import DemoBar from './Charts/DemoBar';
 import DemoLine from './Charts/DemoLine';
 import DemoPie from './Charts/DemoPie';
-import Calender from './components/Calender';
-import Timeline from './components/Timeline';
 import styles from './index.module.css';
 
 function HomePage() {
@@ -40,10 +38,6 @@ function HomePage() {
           {
             tab: '其他信息',
             key: 'info',
-          },
-          {
-            tab: '计划安排',
-            key: 'plan',
           },
         ]}
         onTabChange={(key) => {
@@ -82,22 +76,6 @@ function HomePage() {
           </div>
         )}
         {tabKey === 'base' && <Base />}
-        {tabKey === 'plan' && (
-          <div style={{ display: 'flex' }}>
-            <div
-              style={{
-                width: '30%',
-              }}
-            >
-              <Calender />
-            </div>
-
-            <div>
-              {' '}
-              <Timeline />
-            </div>
-          </div>
-        )}
       </PageContainer>
       <SettingDrawer enableDarkTheme={true}></SettingDrawer>
     </>
