@@ -1,10 +1,23 @@
-import { message } from 'antd';
+import GraphDrawer from '@/pages/KnowledgeGraph/components/graphDrawer';
+import {
+  findLinksByNodeId,
+  findNodeByCategory,
+} from '@/pages/KnowledgeGraph/utils/handleGraph';
 import * as echarts from 'echarts';
-import { useEffect, useRef } from 'react';
-import graph from '../echarts.json';
+import { useEffect, useRef, useState } from 'react';
+import graphData from '../echarts.json';
 
-function Graph() {
+function Graph(props) {
   const chartRef = useRef(null);
+
+  const [graph, setGraph] = useState(graphData);
+  const [open, setOpen] = useState(false);
+  const [thisNode, setThisNode] = useState();
+  const [findGraph, setFindGraph] = useState({});
+  const handleOpen = (data) => {
+    setOpen(data);
+    // console.log("=>(Graph.js:17) data", data);
+  };
 
   useEffect(() => {
     let myChart = echarts.init(chartRef.current);
@@ -88,22 +101,43 @@ function Graph() {
         },
       ],
     };
+    myChart.setOption(option);
     myChart.off('click');
     myChart.on('click', async function (param) {
-      message.info(param.data.name);
+      // console.log(param)
+      // message.info(param.data.name);
+      setThisNode(param.data);
+      const nodes = findNodeByCategory(param.data.category);
+      console.log('=>(Graph.js:100) nodes', nodes);
+      const links = findLinksByNodeId(param.data.id);
+      console.log('=>(Graph.js:102) links', links);
+      setFindGraph({
+        nodes,
+        links,
+      });
+      setOpen(true);
       // const res = await getSearchAPI({
       //     name: param.data.name
       // })
       // that.isShow = false
       // that.ShowMessage = res.data
     });
-    myChart.setOption(option);
   }, []);
 
   return (
-    <div style={{ textAlign: 'center', height: '750px' }}>
-      <div ref={chartRef} style={{ height: '100%' }}></div>
-    </div>
+    <>
+      <div style={{ textAlign: 'center', height: '750px' }}>
+        <div ref={chartRef} style={{ height: '100%' }}></div>
+      </div>
+      {open && (
+        <GraphDrawer
+          graphData={findGraph}
+          open={open}
+          thisNode={thisNode}
+          onOpen={handleOpen}
+        />
+      )}
+    </>
   );
 }
 
