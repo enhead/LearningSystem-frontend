@@ -76,6 +76,14 @@ export default defineConfig({
         },
       ],
     },
+    {
+      name: '智慧大屏',
+      path: '/screen',
+      icon: 'DesktopOutlined',
+      component: './Screen',
+    },
   ],
+
   npmClient: 'npm',
+  tailwindcss: {},
 });

@@ -1,4 +1,5 @@
 import classroom from '@/assets/video/classroom.mp4';
+import { Link } from '@umijs/max';
 import { Button, Card } from 'antd';
 
 function Index(props) {
@@ -30,7 +31,9 @@ function Index(props) {
               position: 'absolute',
             }}
           >
-            <Button type="primary">开启智慧大屏</Button>
+            <Button type="primary">
+              <Link to="/screen">开启智慧大屏</Link>
+            </Button>
           </div>
         </div>
         <video style={{ width: '100%' }} autoPlay loop muted>
