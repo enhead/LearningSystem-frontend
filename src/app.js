@@ -77,6 +77,8 @@ export const layout = () => {
       locale: false, // 菜单是否显示国际化
     },
     logout: () => {
+      localStorage.removeItem('loginToken');
+      localStorage.removeItem('preLoginToken');
       location.href = '/preLogin';
       message.success('退出成功');
     },
