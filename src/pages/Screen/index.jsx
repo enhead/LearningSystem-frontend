@@ -16,7 +16,7 @@ function Index(props) {
         backgroundSize: 'cover',
         backgroundRepeat: 'no-repeat',
         width: '100%',
-        height: '100vh',
+        height: '94vh',
         color: 'white',
         display: 'flex',
         overflow: 'hidden',
