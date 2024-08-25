@@ -232,7 +232,7 @@ const DemoLine = () => {
   const config = {
     padding: 'auto',
     forceFit: true,
-    width: 1150,
+    width: 1600,
     data,
     xField: 'date',
     yField: 'value',
@@ -253,7 +253,7 @@ const DemoLine = () => {
   };
   return (
     <>
-      <h3 style={{ paddingLeft: '10px' }}>学分预警</h3>
+      <h3 style={{ paddingLeft: '10px', paddingTop: '20px' }}>学分预警</h3>
       <Tag
         style={{
           marginLeft: '10px',

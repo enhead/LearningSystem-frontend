@@ -29,7 +29,7 @@ const DemoPie = () => {
     angleField: 'value',
     colorField: 'type',
     radius: 0.9,
-    width: 500,
+    width: 700,
     height: 300,
     label: {
       visible: true,

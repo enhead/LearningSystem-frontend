@@ -37,7 +37,7 @@ const DemoBar = () => {
   ];
   const config = {
     height: 300,
-    width: 600,
+    width: 850,
     data,
     xField: 'type',
     yField: 'number',
