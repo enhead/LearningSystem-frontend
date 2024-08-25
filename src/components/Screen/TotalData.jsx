@@ -48,7 +48,7 @@ function TotalData(props) {
         </div>
         <div className="mt-3 flex flex-wrap">
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            华北：
+            抬头：
             <span
               ref={city1}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
@@ -57,7 +57,7 @@ function TotalData(props) {
             </span>
           </div>
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            东北：
+            睡觉：
             <span
               ref={city2}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
@@ -66,7 +66,7 @@ function TotalData(props) {
             </span>
           </div>
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            华东：
+            举手：
             <span
               ref={city3}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
@@ -75,7 +75,7 @@ function TotalData(props) {
             </span>
           </div>
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            中南：
+            低头：
             <span
               ref={city4}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
@@ -84,7 +84,7 @@ function TotalData(props) {
             </span>
           </div>
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            西南：
+            站立：
             <span
               ref={city5}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
@@ -93,7 +93,7 @@ function TotalData(props) {
             </span>
           </div>
           <div className="w-1/3 text-center text-slate-400 text-sm">
-            西北：
+            坐直：
             <span
               ref={city6}
               className="text-[#5DC5EF] text-3xl font-[Electronic]"
