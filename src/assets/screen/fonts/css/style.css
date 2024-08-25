@@ -1,0 +1,16 @@
+@font-face {
+  font-family: Electronic;
+  src: url('../FX-LED.ttf');
+}
+
+/* 背景渐变 + 字体镂空 */
+.text-gradient {
+  /* 背景渐变 */
+  background-image: linear-gradient(to bottom, #e5e4ea, #5ea8f2);
+
+  /* 元素背景延伸到文本 */
+  background-clip: text;
+
+  /* 文本字符填充颜色透明 */
+  -webkit-text-fill-color: transparent;
+}
