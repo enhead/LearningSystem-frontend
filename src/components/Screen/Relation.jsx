@@ -8,7 +8,7 @@ function Relation(props) {
         id: 1,
         name: '软件工程II',
         source: '软件工程II',
-        speed: 96,
+        speed: 66,
         target: '软件工程I',
         value: [0, 300],
       },
@@ -16,7 +16,7 @@ function Relation(props) {
         id: 2,
         name: '软件概述',
         source: '软件工程I',
-        speed: 91,
+        speed: 78,
         target: '软件概述',
         value: [100, 300],
       },
@@ -32,7 +32,7 @@ function Relation(props) {
         id: 4,
         name: '软件导论',
         source: '软件导论',
-        speed: 97,
+        speed: 33,
         target: '软件工程I',
         value: [0, 100],
       },
@@ -78,10 +78,10 @@ function Relation(props) {
               textStyle: {
                 fontSize: 14,
               },
-              formatter: function (data) {
+              formatter: function (params) {
                 let txt = '';
-                if (data.speed !== undefined) {
-                  txt = data.speed;
+                if (params.data.speed !== undefined) {
+                  txt = params.data.speed;
                 }
                 return txt;
               },
@@ -141,7 +141,7 @@ function Relation(props) {
             source: item.source,
             target: item.target,
             // 线上的文字
-            speed: `${item.speed}kb/s`,
+            speed: `${item.speed}%`,
             // 线的样式
             lineStyle: { normal: { color: '#12b5d0', curveness: 0.2 } },
             // 文字位置
