@@ -1,4 +1,4 @@
-import AdminController from '@/services/admin';
+import { getMajorTeachingPlanInfoUsingGet } from '@/api/xueshengduan';
 import { Badge, Table, Tag } from 'antd';
 import { useEffect, useState } from 'react';
 
@@ -176,7 +176,8 @@ const App = () => {
    * @returns {Promise<void>}
    */
   const getTeachingPlan = async () => {
-    const result = await AdminController.getMajorTeachingPlanInfo();
+    // const result = await AdminController.getMajorTeachingPlanInfo();
+    const result = await getMajorTeachingPlanInfoUsingGet();
     const newTeachingPlanInfo = result?.data;
     console.log('=>(index.jsx:150) newTeachingPlanInfo', newTeachingPlanInfo);
     setTeachingPlanInfo(newTeachingPlanInfo);

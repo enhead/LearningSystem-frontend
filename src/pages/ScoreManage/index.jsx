@@ -1,4 +1,4 @@
-import AdminController from '@/services/admin';
+import { getCourseGradeUsingPost } from '@/api/xueshengduan';
 import {
   ProDescriptions,
   ProFormDatePicker,
@@ -25,7 +25,8 @@ export default () => {
 
   const getScoreInfo = async () => {
     console.log(queryData);
-    const result = await AdminController.getScoreInfoAPI(queryData);
+    // const result = await AdminController.getScoreInfoAPI(queryData);
+    const result = await getCourseGradeUsingPost(queryData);
     console.log('=>(index.jsx:11) result', result);
     // 如果有排序条件
     if (queryData.queryModel.sortOrder) {

@@ -103,7 +103,7 @@ export const request = {
       const preLoginToken = localStorage.getItem('preLoginToken');
       // 有 token 需要携带上
       if (preLoginToken) {
-        options.headers['Authorization'] = 'Bearer' + preLoginToken;
+        options.headers['token'] = preLoginToken;
       }
       return {
         url,

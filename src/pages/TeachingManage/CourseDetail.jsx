@@ -1,4 +1,4 @@
-import AdminController from '@/services/admin';
+import { getCourseScheduleOfStudentUsingGet } from '@/api/xueshengduan';
 import { ProTable } from '@ant-design/pro-components';
 import { useEffect, useState } from 'react';
 
@@ -102,9 +102,10 @@ const App = () => {
     },
   });
   const getCourseDetailInfo = async () => {
-    const result = await AdminController.getCourseDetailInfo();
+    // const result = await AdminController.getCourseDetailInfo();
+    const result = await getCourseScheduleOfStudentUsingGet();
     console.log('=>(CourseDetail.jsx:85) result', result);
-    setCourseDetailInfo(result.data);
+    setCourseDetailInfo(result?.data);
   };
   useEffect(() => {
     getCourseDetailInfo();
@@ -115,8 +116,12 @@ const App = () => {
       dataSource={
         courseDetailInfo.courseSchedule.huebCourseScheduleJsonConverter
       }
+      // 不进行分页
+      // pagination={false}
+      virtual
       scroll={{
         x: 1400,
+        y: 600,
       }}
       sticky={{
         offsetHeader: 44,

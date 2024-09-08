@@ -1,3 +1,4 @@
+import { getHuebCaptchaUsingGet } from '@/api/xueshengduan';
 import AdminController from '@/services/admin';
 import { base64ToSvg } from '@/utils/format';
 import {
@@ -28,7 +29,9 @@ function Index() {
    * @returns {Promise<void>}
    */
   const getCaptcha = async () => {
-    const result = await AdminController.getCaptcha();
+    // const result = await AdminController.getCaptcha();
+    const result = await getHuebCaptchaUsingGet();
+    console.log('=>(index.jsx:34) result', result);
     const svgCaptcha = base64ToSvg(result.data.captcha);
     setCaptcha(svgCaptcha);
   };

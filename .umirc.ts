@@ -6,9 +6,17 @@ export default defineConfig({
   model: {},
   initialState: {},
   request: {},
+  mock: false,
   layout: {
     title: 'smart-learning-station',
     hideInBreadcrumb: false, // 是否隐藏面包屑 需配合 PageContainer 使用
+  },
+  proxy: {
+    '/api': {
+      target: 'https://9wlby0224127.vicp.fun',
+      changeOrigin: true,
+      // 'pathRewrite': { '^/api' : '' },
+    },
   },
   routes: [
     {

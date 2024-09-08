@@ -1,4 +1,4 @@
-import AdminController from '@/services/admin';
+import { loginUsingPost } from '@/api/yonghuxiangguanjiekou';
 import {
   CopyrightOutlined,
   LockOutlined,
@@ -20,7 +20,8 @@ function PreLogin() {
    * 提交表单，进行登录操作
    */
   async function onFinish() {
-    const result = await AdminController.preLogin(loginInfo);
+    // const result = await AdminController.preLogin(loginInfo);
+    const result = await loginUsingPost(loginInfo);
     console.log('=>(preLogin.jsx:31) result', result);
     if (result.data) {
       // 说明账号密码正确
