@@ -2,6 +2,8 @@ import lookingDown from '@/assets/images/lookingDown.png';
 import raiseHand from '@/assets/images/raiseHand.png';
 import readBook from '@/assets/images/readBook.png';
 import sleeping from '@/assets/images/sleeping.png';
+import ScanList from '@/pages/BehaviorMonitor/components/ScanList';
+import TimeLine from '@/pages/BehaviorMonitor/components/TimeLine';
 import {
   FrownOutlined,
   LikeOutlined,
@@ -9,8 +11,8 @@ import {
   SettingOutlined,
   SmileOutlined,
 } from '@ant-design/icons';
-import { Button, Card, Image, Menu, Result } from 'antd';
-import { useRef, useState } from 'react';
+import { Button, Card, Divider, Image, Menu, Result } from 'antd';
+import { useEffect, useRef, useState } from 'react';
 
 const items = [
   {
@@ -66,6 +68,119 @@ const MonitorMenu = (props) => {
 
 function Index() {
   const [current, setCurrent] = useState('sub1');
+  let socket;
+  const [isMonitoring, setIsMonitoring] = useState(false);
+  const isMonitoringRef = useRef(isMonitoring);
+  const [monitorData, setMonitorData] = useState([]);
+
+  function startCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true }).then((streamData) => {
+      const videoElement = document.getElementById('cameraFeed');
+      videoElement.srcObject = streamData;
+      videoElement.play();
+    });
+  }
+
+  /**
+   * 开始扫描行为
+   */
+  const scanBehavior = () => {
+    socket = new WebSocket('ws://localhost:3000');
+
+    startCamera();
+    socket.onopen = () => {
+      setIsMonitoring(true);
+      isMonitoringRef.current = true;
+      console.log('WebSocket opened');
+      sendFakeFrames();
+    };
+
+    socket.onmessage = (event) => {
+      console.log('monitorData', monitorData);
+      console.log('Received fake detections:', JSON.parse(event.data));
+      setMonitorData((prevData) => [
+        ...prevData,
+        ...JSON.parse(event.data)[0].data.statistic,
+      ]);
+      // const detections = JSON.parse(event.data)[0].data.detections
+      //
+      // const overlay = document.getElementById('overlay');
+      // const video = document.getElementById('cameraFeed');
+      // overlay.width = video.videoWidth;
+      // overlay.height = video.videoHeight;
+      //
+      // const context = overlay.getContext('2d');
+      // context.clearRect(0, 0, overlay.width, overlay.height);
+      //
+      // detections.forEach((detection) => {
+      //   const { _x, _y, _width, _height } = detection;
+      //   context.strokeStyle = 'red';
+      //   context.lineWidth = 2;
+      //   context.strokeRect(_x, _y, _width, _height);
+      // });
+    };
+
+    socket.onclose = () => {
+      setIsMonitoring(false);
+      console.log('WebSocket closed');
+    };
+  };
+
+  function sendFakeFrames() {
+    console.log('isMonitoringRef:', isMonitoringRef);
+    if (!isMonitoringRef) return;
+    console.log('Sending fake frame...');
+
+    // 模拟发送视频帧
+    setTimeout(() => {
+      socket.send('fakeFrame'); // 发送伪造帧
+      sendFakeFrames(); // 继续发送
+      // 发送真实视频帧
+      const videoElement = document.getElementById('cameraFeed');
+      const canvas = document.createElement('canvas');
+      canvas.width = videoElement.videoWidth;
+      canvas.height = videoElement.videoHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+      const imageData = canvas.toDataURL('image/jpeg');
+      socket.send(imageData);
+      // }, 1000 / 30); // 模拟30 FPS
+    }, 5000); // 模拟30 FPS
+  }
+
+  // 组件卸载时触发
+  useEffect(() => {
+    return () => {
+      if (socket) {
+        socket.close();
+      }
+    };
+  }, []);
+  /**
+   * 停止扫描行为
+   */
+  const stopScanBehavior = () => {
+    if (socket) {
+      socket.close();
+      socket = null;
+    }
+
+    const videoElement = document.getElementById('cameraFeed');
+    if (videoElement && videoElement.srcObject) {
+      const tracks = videoElement.srcObject.getTracks();
+      tracks.forEach((track) => track.stop());
+      videoElement.srcObject = null;
+    }
+
+    setIsMonitoring(false);
+    isMonitoringRef.current = false;
+    console.log('Monitoring stopped');
+  };
+
+  /**
+   * 根据左侧菜单渲染的内容区
+   * @returns {JSX.Element|null}
+   */
   const renderChildren = () => {
     switch (current) {
       case 'sub1':
@@ -83,7 +198,11 @@ function Index() {
               <Result
                 icon={<SmileOutlined />}
                 title="看到以上所有案例，您是否想要开启一个在线的实时监测呢？快来点击下方按钮试试吧！(提醒：该功能需要您的设备具有摄像头)"
-                extra={<Button type="primary">开启实时监测</Button>}
+                extra={
+                  <Button type="primary" onClick={scanBehavior}>
+                    开启实时监测
+                  </Button>
+                }
               />
             </div>
           </>
@@ -92,17 +211,24 @@ function Index() {
         return null;
     }
   };
+  /**
+   * 获取当前选中的菜单
+   * @param current
+   */
   const getCurrent = (current) => {
     setCurrent(current);
   };
 
   return (
     <div>
-      <Card title="行为监控" style={{ width: '100%', height: '90vh' }}>
+      <Card
+        title="行为监控"
+        style={{ width: '100%', height: '90vh', minHeight: '90vh' }}
+      >
         <div
           style={{
             width: '100%',
-            height: '85vh',
+            height: '90vh',
           }}
         >
           <div
@@ -122,9 +248,49 @@ function Index() {
                 margin: '20px',
                 width: '70%',
                 height: '100%',
+                display: isMonitoring ? 'none' : 'block',
               }}
             >
               {renderChildren()}
+            </div>
+            <div
+              style={{
+                width: '80%',
+                height: '100%',
+                display: isMonitoring ? 'flex' : 'none',
+              }}
+            >
+              <div
+                style={{
+                  width: '60%',
+                }}
+              >
+                <video id="cameraFeed" autoPlay></video>
+                <canvas
+                  id="overlay"
+                  style={{
+                    position: 'absolute',
+                    top: 100,
+                    left: 400,
+                    zIndex: 100,
+                  }}
+                ></canvas>
+                <Divider></Divider>
+                <Button onClick={stopScanBehavior}>停止监测</Button>
+                <div>
+                  <TimeLine />
+                </div>
+              </div>
+              <div
+                style={{
+                  width: '45%',
+                  height: '100%',
+                  maxHeight: '76vh',
+                  overflow: 'auto',
+                }}
+              >
+                <ScanList monitorData={monitorData} />
+              </div>
             </div>
           </div>
         </div>
