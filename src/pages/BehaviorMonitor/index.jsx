@@ -102,22 +102,23 @@ function Index() {
         ...prevData,
         ...JSON.parse(event.data)[0].data.statistic,
       ]);
-      // const detections = JSON.parse(event.data)[0].data.detections
-      //
-      // const overlay = document.getElementById('overlay');
-      // const video = document.getElementById('cameraFeed');
-      // overlay.width = video.videoWidth;
-      // overlay.height = video.videoHeight;
-      //
-      // const context = overlay.getContext('2d');
-      // context.clearRect(0, 0, overlay.width, overlay.height);
-      //
-      // detections.forEach((detection) => {
-      //   const { _x, _y, _width, _height } = detection;
-      //   context.strokeStyle = 'red';
-      //   context.lineWidth = 2;
-      //   context.strokeRect(_x, _y, _width, _height);
-      // });
+      // 监测框
+      const detections = JSON.parse(event.data)[0].data.detections;
+
+      const overlay = document.getElementById('overlay');
+      const video = document.getElementById('cameraFeed');
+      overlay.width = video.videoWidth;
+      overlay.height = video.videoHeight;
+
+      const context = overlay.getContext('2d');
+      context.clearRect(0, 0, overlay.width, overlay.height);
+
+      detections.forEach((detection) => {
+        const { _x, _y, _width, _height } = detection;
+        context.strokeStyle = 'red';
+        context.lineWidth = 2;
+        context.strokeRect(_x, _y, _width, _height);
+      });
     };
 
     socket.onclose = () => {
