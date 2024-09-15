@@ -55,32 +55,42 @@ function ScanList(props) {
               <Col>
                 总人数:{' '}
                 <Typography.Text underline>
-                  {item.data.numberOfPeople}{' '}
+                  {item.detectResult?.Vperson ? item.detectResult?.Vperson : 0}
                 </Typography.Text>
               </Col>
             </Row>
             <Row gutter={8}>
               <Col>
                 低头:{' '}
-                <Typography.Text keyboard>{item.data.bow} </Typography.Text>
+                <Typography.Text keyboard>
+                  {item.detectResult?.bow ? item.detectResult?.bow : 0}{' '}
+                </Typography.Text>
               </Col>
               <Col>
                 书写:{' '}
-                <Typography.Text keyboard>{item.data.write} </Typography.Text>
+                <Typography.Text keyboard>
+                  {item.detectResult?.write ? item.detectResult?.write : 0}{' '}
+                </Typography.Text>
               </Col>
               <Col>
                 听课:{' '}
-                <Typography.Text keyboard>{item.data.listen} </Typography.Text>
+                <Typography.Text keyboard>
+                  {item.detectResult?.listen ? item.detectResult?.listen : 0}{' '}
+                </Typography.Text>
               </Col>
               <Col>
                 分心:{' '}
                 <Typography.Text keyboard>
-                  {item.data.distract}{' '}
+                  {item.detectResult?.distract
+                    ? item.detectResult?.distract
+                    : 0}{' '}
                 </Typography.Text>
               </Col>
               <Col>
                 读书:{' '}
-                <Typography.Text keyboard>{item.data.read} </Typography.Text>
+                <Typography.Text keyboard>
+                  {item.detectResult?.read ? item.detectResult?.read : 0}{' '}
+                </Typography.Text>
               </Col>
             </Row>
             <Divider></Divider>

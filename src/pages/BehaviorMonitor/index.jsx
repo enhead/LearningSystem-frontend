@@ -72,6 +72,7 @@ function Index() {
   const [isMonitoring, setIsMonitoring] = useState(false);
   const isMonitoringRef = useRef(isMonitoring);
   const [monitorData, setMonitorData] = useState([]);
+  const bgImage = useRef('');
 
   function startCamera() {
     navigator.mediaDevices.getUserMedia({ video: true }).then((streamData) => {
@@ -85,40 +86,40 @@ function Index() {
    * 开始扫描行为
    */
   const scanBehavior = () => {
-    socket = new WebSocket('ws://localhost:3000');
+    socket = new WebSocket('ws://438d27b1.r27.cpolar.top/ws');
 
-    startCamera();
+    // startCamera();
     socket.onopen = () => {
       setIsMonitoring(true);
       isMonitoringRef.current = true;
       console.log('WebSocket opened');
-      sendFakeFrames();
+      // sendFakeFrames();
     };
 
     socket.onmessage = (event) => {
       console.log('monitorData', monitorData);
       console.log('Received fake detections:', JSON.parse(event.data));
-      setMonitorData((prevData) => [
-        ...prevData,
-        ...JSON.parse(event.data)[0].data.statistic,
-      ]);
+      setMonitorData((prevData) => [...prevData, JSON.parse(event.data)]);
+      bgImage.current =
+        'http://438d27b1.r27.cpolar.top' +
+        JSON.parse(event.data)?.saveResultPath;
       // 监测框
-      const detections = JSON.parse(event.data)[0].data.detections;
+      // const detections = JSON.parse(event.data)[0].data.detections;
 
-      const overlay = document.getElementById('overlay');
-      const video = document.getElementById('cameraFeed');
-      overlay.width = video.videoWidth;
-      overlay.height = video.videoHeight;
+      // const overlay = document.getElementById('overlay');
+      // const video = document.getElementById('cameraFeed');
+      // overlay.width = video.width;
+      // overlay.height = video.height;
 
-      const context = overlay.getContext('2d');
-      context.clearRect(0, 0, overlay.width, overlay.height);
+      // const context = overlay.getContext('2d');
+      // context.clearRect(0, 0, overlay.width, overlay.height);
 
-      detections.forEach((detection) => {
-        const { _x, _y, _width, _height } = detection;
-        context.strokeStyle = 'red';
-        context.lineWidth = 2;
-        context.strokeRect(_x, _y, _width, _height);
-      });
+      // detections.forEach((detection) => {
+      //   const { _x, _y, _width, _height } = detection;
+      //   context.strokeStyle = 'red';
+      //   context.lineWidth = 2;
+      //   context.strokeRect(_x, _y, _width, _height);
+      // });
     };
 
     socket.onclose = () => {
@@ -127,27 +128,27 @@ function Index() {
     };
   };
 
-  function sendFakeFrames() {
-    console.log('isMonitoringRef:', isMonitoringRef);
-    if (!isMonitoringRef) return;
-    console.log('Sending fake frame...');
+  // function sendFakeFrames() {
+  //   console.log('isMonitoringRef:', isMonitoringRef);
+  //   if (!isMonitoringRef) return;
+  //   console.log('Sending fake frame...');
 
-    // 模拟发送视频帧
-    setTimeout(() => {
-      socket.send('fakeFrame'); // 发送伪造帧
-      sendFakeFrames(); // 继续发送
-      // 发送真实视频帧
-      const videoElement = document.getElementById('cameraFeed');
-      const canvas = document.createElement('canvas');
-      canvas.width = videoElement.videoWidth;
-      canvas.height = videoElement.videoHeight;
-      const context = canvas.getContext('2d');
-      context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-      const imageData = canvas.toDataURL('image/jpeg');
-      socket.send(imageData);
-      // }, 1000 / 30); // 模拟30 FPS
-    }, 5000); // 模拟30 FPS
-  }
+  // 模拟发送视频帧
+  // setTimeout(() => {
+  //   socket.send('fakeFrame'); // 发送伪造帧
+  //   sendFakeFrames(); // 继续发送
+  //   // 发送真实视频帧
+  //   const videoElement = document.getElementById('cameraFeed');
+  //   const canvas = document.createElement('canvas');
+  //   canvas.width = videoElement.videoWidth;
+  //   canvas.height = videoElement.videoHeight;
+  //   const context = canvas.getContext('2d');
+  //   context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+  //   const imageData = canvas.toDataURL('image/jpeg');
+  //   socket.send(imageData);
+  //   // }, 1000 / 30); // 模拟30 FPS
+  // }, 5000); // 模拟30 FPS
+  // }
 
   // 组件卸载时触发
   useEffect(() => {
@@ -266,19 +267,44 @@ function Index() {
                   width: '60%',
                 }}
               >
-                <video id="cameraFeed" autoPlay></video>
-                <canvas
+                {/*<image id="cameraFeed"></image>*/}
+                <div
                   id="overlay"
                   style={{
                     position: 'absolute',
-                    top: 100,
-                    left: 400,
-                    zIndex: 100,
+                    width: '40%',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundImage: `url('${bgImage.current}')`,
+                    // 同比例缩放背景图片
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    height: '50%',
+                    overflow: 'hidden',
                   }}
-                ></canvas>
-                <Divider></Divider>
-                <Button onClick={stopScanBehavior}>停止监测</Button>
-                <div>
+                ></div>
+                {/*<div*/}
+                {/*  style={{*/}
+                {/*    backgroundImage: `url(${bgImage})`,*/}
+                {/*    backgroundSize: 'cover',*/}
+                {/*    backgroundRepeat: 'no-repeat',*/}
+                {/*    width: '100%',*/}
+                {/*    height: '100%',*/}
+                {/*  }}*/}
+                {/*></div>*/}
+
+                <div
+                  style={{
+                    position: 'absolute',
+                    width: '80%',
+                    bottom: '10%',
+                    left: '40%',
+                    transform: 'translateX(-50%)',
+                  }}
+                >
+                  <Divider></Divider>
+                  <Button style={{ left: '70%' }} onClick={stopScanBehavior}>
+                    停止监测
+                  </Button>
                   <TimeLine />
                 </div>
               </div>

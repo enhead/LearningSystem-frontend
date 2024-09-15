@@ -6,14 +6,14 @@ export default defineConfig({
   model: {},
   initialState: {},
   request: {},
-  // mock: false,
+  mock: false,
   layout: {
     title: 'smart-learning-station',
     hideInBreadcrumb: false, // 是否隐藏面包屑 需配合 PageContainer 使用
   },
   proxy: {
     '/api': {
-      target: 'https://9wlby0224127.vicp.fun',
+      target: 'http://438d27b1.r27.cpolar.top',
       changeOrigin: true,
       // 'pathRewrite': { '^/api' : '' },
     },
