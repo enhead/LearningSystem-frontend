@@ -214,4 +214,28 @@ declare namespace API {
     /** 用户名 */
     username?: string;
   };
+
+  // 基于知识图谱的智能问答请求类型
+  type KnowledgeGraphQARequest = {
+    question: string;
+  };
+
+  // 基于知识图谱的智能问答响应类型
+  type KnowledgeGraphQAResponse = {
+    code: number;
+    data: string;
+    msg: string;
+  };
+
+  // AI 智能问答请求类型
+  type AiChatQARequest = {
+    question: string;
+  };
+
+  // AI 智能问答响应类型
+  type AiChatQAResponse = {
+    code: number;
+    data: string;
+    msg: string;
+  };
 }

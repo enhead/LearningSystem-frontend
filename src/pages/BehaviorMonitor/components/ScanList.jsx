@@ -48,49 +48,91 @@ function ScanList(props) {
               alignItems: 'center',
             }}
           >
-            <Row justify={'space-between'} gutter={16}>
+            {/*<Row justify={'space-between'} gutter={16}>*/}
+            {/*  <Col style={{ marginBottom: 16 }}>*/}
+            {/*    <Typography.Text mark>[{item.time}]</Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*  <Col>*/}
+            {/*    总人数:{' '}*/}
+            {/*    <Typography.Text underline>*/}
+            {/*      {item.detectResult?.Vperson ? item.detectResult?.Vperson : 0}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*</Row>*/}
+            {/*<Row gutter={8}>*/}
+            {/*  <Col>*/}
+            {/*    低头:{' '}*/}
+            {/*    <Typography.Text keyboard>*/}
+            {/*      {item.detectResult?.bow ? item.detectResult?.bow : 0}{' '}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*  <Col>*/}
+            {/*    书写:{' '}*/}
+            {/*    <Typography.Text keyboard>*/}
+            {/*      {item.detectResult?.write ? item.detectResult?.write : 0}{' '}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*  <Col>*/}
+            {/*    听课:{' '}*/}
+            {/*    <Typography.Text keyboard>*/}
+            {/*      {item.detectResult?.listen ? item.detectResult?.listen : 0}{' '}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*  <Col>*/}
+            {/*    分心:{' '}*/}
+            {/*    <Typography.Text keyboard>*/}
+            {/*      {item.detectResult?.distract*/}
+            {/*        ? item.detectResult?.distract*/}
+            {/*        : 0}{' '}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*  <Col>*/}
+            {/*    读书:{' '}*/}
+            {/*    <Typography.Text keyboard>*/}
+            {/*      {item.detectResult?.read ? item.detectResult?.read : 0}{' '}*/}
+            {/*    </Typography.Text>*/}
+            {/*  </Col>*/}
+            {/*</Row>*/}
+            <Row style={{ width: '100%' }}>
               <Col style={{ marginBottom: 16 }}>
                 <Typography.Text mark>[{item.time}]</Typography.Text>
               </Col>
-              <Col>
-                总人数:{' '}
-                <Typography.Text underline>
-                  {item.detectResult?.Vperson ? item.detectResult?.Vperson : 0}
-                </Typography.Text>
-              </Col>
             </Row>
-            <Row gutter={8}>
+            <Row style={{ width: '100%' }}>
               <Col>
-                低头:{' '}
-                <Typography.Text keyboard>
-                  {item.detectResult?.bow ? item.detectResult?.bow : 0}{' '}
-                </Typography.Text>
-              </Col>
-              <Col>
-                书写:{' '}
-                <Typography.Text keyboard>
-                  {item.detectResult?.write ? item.detectResult?.write : 0}{' '}
-                </Typography.Text>
-              </Col>
-              <Col>
-                听课:{' '}
-                <Typography.Text keyboard>
-                  {item.detectResult?.listen ? item.detectResult?.listen : 0}{' '}
-                </Typography.Text>
-              </Col>
-              <Col>
-                分心:{' '}
-                <Typography.Text keyboard>
-                  {item.detectResult?.distract
-                    ? item.detectResult?.distract
-                    : 0}{' '}
-                </Typography.Text>
-              </Col>
-              <Col>
-                读书:{' '}
-                <Typography.Text keyboard>
-                  {item.detectResult?.read ? item.detectResult?.read : 0}{' '}
-                </Typography.Text>
+                {item.type === 1 ? (
+                  <>
+                    总人数:{' '}
+                    <Typography.Text underline>
+                      {item.detectResult?.Vperson
+                        ? item.detectResult?.Vperson
+                        : 0}
+                    </Typography.Text>
+                  </>
+                ) : (
+                  <>
+                    低头:{' '}
+                    <Typography.Text keyboard>
+                      {item.detectResult?.bow || 0}
+                    </Typography.Text>{' '}
+                    书写:{' '}
+                    <Typography.Text keyboard>
+                      {item.detectResult?.write || 0}
+                    </Typography.Text>{' '}
+                    听课:{' '}
+                    <Typography.Text keyboard>
+                      {item.detectResult?.listen || 0}
+                    </Typography.Text>{' '}
+                    分心:{' '}
+                    <Typography.Text keyboard>
+                      {item.detectResult?.distract || 0}
+                    </Typography.Text>{' '}
+                    读书:{' '}
+                    <Typography.Text keyboard>
+                      {item.detectResult?.read || 0}
+                    </Typography.Text>{' '}
+                  </>
+                )}
               </Col>
             </Row>
             <Divider></Divider>

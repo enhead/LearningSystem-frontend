@@ -13,9 +13,15 @@ export default defineConfig({
   },
   proxy: {
     '/api': {
-      target: 'http://438d27b1.r27.cpolar.top',
+      // target: 'http://438d27b1.r27.cpolar.top',
+      target: 'http://localhost:8081',
       changeOrigin: true,
       // 'pathRewrite': { '^/api' : '' },
+    },
+    '/py/api/chat': {
+      target: 'http://127.0.0.1:5000', // 基于知识图谱的问答端口
+      changeOrigin: true,
+      pathRewrite: { '^/py': '' },
     },
   },
   routes: [
@@ -89,6 +95,18 @@ export default defineConfig({
       path: '/screen',
       icon: 'DesktopOutlined',
       component: './Screen',
+    },
+    {
+      name: '智能问答',
+      path: '/IntelligentQA',
+      icon: 'QuestionOutlined',
+      component: './IntelligentQA',
+    },
+    {
+      name: '数字孪生',
+      path: '/DigitalTwin',
+      icon: 'BarChartOutlined',
+      component: './DigitalTwin',
     },
   ],
 

@@ -68,12 +68,12 @@ const MonitorMenu = (props) => {
 
 function Index() {
   const [current, setCurrent] = useState('sub1');
-  let socket;
+  const [socket, setSocket] = useState(null); // 管理 WebSocket 实例
   const [isMonitoring, setIsMonitoring] = useState(false);
   const isMonitoringRef = useRef(isMonitoring);
   const [monitorData, setMonitorData] = useState([]);
   const bgImage = useRef('');
-
+  const [Vperson, setVperson] = useState(0); // 新增状态来保存人数
   function startCamera() {
     navigator.mediaDevices.getUserMedia({ video: true }).then((streamData) => {
       const videoElement = document.getElementById('cameraFeed');
@@ -86,8 +86,9 @@ function Index() {
    * 开始扫描行为
    */
   const scanBehavior = () => {
-    socket = new WebSocket('ws://438d27b1.r27.cpolar.top/ws');
-
+    // socket = new WebSocket('ws://localhost:8081/ws');//TODO 更改实时监测请求地址
+    const socket = new WebSocket('ws://localhost:8081/ws');
+    setSocket(socket); // 保存新的 WebSocket 实例
     // startCamera();
     socket.onopen = () => {
       setIsMonitoring(true);
@@ -97,12 +98,27 @@ function Index() {
     };
 
     socket.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      console.log('Received fake detections:', data);
+      if (data.type === 1) {
+        setVperson(data.detectResult.Vperson); // 更新人数
+      }
+      // 更新Vpersons到当前数据
+      const updatedData = {
+        ...data,
+        detectResult: {
+          ...data.detectResult,
+          Vperson: data.type === 2 ? Vperson : data.detectResult.Vperson, // 根据类型决定使用哪个人数
+        },
+      };
+
+      setMonitorData((prevData) => [...prevData, updatedData]); // 更新监测数据
       console.log('monitorData', monitorData);
-      console.log('Received fake detections:', JSON.parse(event.data));
-      setMonitorData((prevData) => [...prevData, JSON.parse(event.data)]);
+      // setMonitorData((prevData) => [...prevData, JSON.parse(event.data)]);
       bgImage.current =
-        'http://438d27b1.r27.cpolar.top' +
-        JSON.parse(event.data)?.saveResultPath;
+        // 'http://438d27b1.r27.cpolar.top' +  //TODO 更改图片路径
+        'http://localhost:8081' + JSON.parse(event.data)?.saveResultPath;
+
       // 监测框
       // const detections = JSON.parse(event.data)[0].data.detections;
 
@@ -125,6 +141,13 @@ function Index() {
     socket.onclose = () => {
       setIsMonitoring(false);
       console.log('WebSocket closed');
+    };
+    const stopScanBehavior = () => {
+      if (socket) {
+        socket.close(); // 关闭 WebSocket
+        setSocket(null); // 清空 WebSocket 实例
+      }
+      // 其他停止逻辑...
     };
   };
 
@@ -162,9 +185,11 @@ function Index() {
    * 停止扫描行为
    */
   const stopScanBehavior = () => {
+    console.log('Current socket state:', socket);
     if (socket) {
+      console.log('是否进入');
       socket.close();
-      socket = null;
+      // socket = null;
     }
 
     const videoElement = document.getElementById('cameraFeed');
@@ -177,6 +202,7 @@ function Index() {
     setIsMonitoring(false);
     isMonitoringRef.current = false;
     console.log('Monitoring stopped');
+    // socket.close();//这里我自己改的
   };
 
   /**

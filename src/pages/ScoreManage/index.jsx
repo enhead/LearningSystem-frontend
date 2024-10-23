@@ -27,7 +27,7 @@ export default () => {
     console.log(queryData);
     // const result = await AdminController.getScoreInfoAPI(queryData);
     const result = await getCourseGradeUsingPost(queryData);
-    console.log('=>(index.jsx:11) result', result);
+    console.log('=>(index.tsx:11) result', result);
     // 如果有排序条件
     if (queryData.queryModel.sortOrder) {
       const newSortList = result.data.records.sort((query1, query2) => {

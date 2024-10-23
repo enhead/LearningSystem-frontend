@@ -31,7 +31,7 @@ function Index() {
   const getCaptcha = async () => {
     // const result = await AdminController.getCaptcha();
     const result = await getHuebCaptchaUsingGet();
-    console.log('=>(index.jsx:34) result', result);
+    console.log('=>(index.tsx:34) result', result);
     const svgCaptcha = base64ToSvg(result.data.captcha);
     setCaptcha(svgCaptcha);
   };
