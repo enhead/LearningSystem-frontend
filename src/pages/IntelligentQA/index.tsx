@@ -50,8 +50,16 @@ const IntelligentQA = () => {
   };
 
   return (
-    <div style={{ padding: '20px' }}>
-      <Card title="智能问答">
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        padding: '20px',
+        width: '100%',
+      }}
+    >
+      <Card title="智能问答" style={{ flex: '1', marginBottom: '20px' }}>
         <Input.TextArea
           rows={4}
           value={question}
@@ -69,7 +77,7 @@ const IntelligentQA = () => {
       </Card>
 
       {answer && (
-        <Card title="回答" style={{ marginTop: '20px' }}>
+        <Card title="回答" style={{ flex: '1' }}>
           <p>{answer}</p>
         </Card>
       )}
