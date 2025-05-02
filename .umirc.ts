@@ -6,7 +6,8 @@ export default defineConfig({
   model: {},
   initialState: {},
   request: {},
-  mock: false,
+  // mock: false,
+  mock: {}, //开启假数据
   layout: {
     title: 'smart-learning-station',
     hideInBreadcrumb: false, // 是否隐藏面包屑 需配合 PageContainer 使用
@@ -50,13 +51,18 @@ export default defineConfig({
           name: '课程详情',
           component: './TeachingManage/CourseDetail',
         },
+        {
+          path: 'ScoreManage',
+          name: '成绩管理',
+          icon: 'ProfileOutlined',
+          component: './ScoreManage',
+        },
+        {
+          path: 'CourseImport',
+          name: '教务导入',
+          component: './TeachingManage/CourseImport',
+        },
       ],
-    },
-    {
-      name: '成绩管理',
-      path: '/ScoreManage',
-      icon: 'ProfileOutlined',
-      component: './ScoreManage',
     },
     {
       name: '知识图谱',
@@ -83,10 +89,6 @@ export default defineConfig({
         {
           path: 'login',
           component: './Login',
-        },
-        {
-          path: 'preLogin',
-          component: './Login/preLogin',
         },
       ],
     },

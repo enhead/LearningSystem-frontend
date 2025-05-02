@@ -1,6 +1,18 @@
 {
+  "name": "learningsystem-frontend",
+  "version": "1.0.0",
   "private": true,
+  "description": "`@umijs/max` 模板项目，更多功能参考 [Umi Max 简介](https://umijs.org/docs/max/introduce)",
+  "keywords": [
+    "wyh15159573377"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/enhead/LearningSystem-frontend.git"
+  },
+  "license": "ISC",
   "author": "Heo Hao <2483386026@qq.com>",
+  "main": ".eslintrc.js",
   "scripts": {
     "build": "max build",
     "dev": "max dev",

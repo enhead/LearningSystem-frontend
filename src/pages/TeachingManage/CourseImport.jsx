@@ -1,41 +1,69 @@
-import { loginUsingPost } from '@/api/yonghuxiangguanjiekou';
+import { getHuebCaptchaUsingGet } from '@/api/xueshengduan';
+import AdminController from '@/services/admin';
+import { base64ToSvg } from '@/utils/format';
 import {
+  BarcodeOutlined,
   CopyrightOutlined,
   LockOutlined,
   UserOutlined,
 } from '@ant-design/icons';
-import { Button, Form, Input, message, Select } from 'antd';
-import { useState } from 'react';
+import { Button, Col, Form, Input, message, Row } from 'antd';
+import { useEffect, useState } from 'react';
 import ReactCanvasNest from 'react-canvas-nest/src';
 import styles from './index.module.css';
 
-function PreLogin() {
+function Index() {
+  const [captcha, setCaptcha] = useState(null);
   const [loginInfo, setLoginInfo] = useState({
     accountId: '',
     password: '',
-    role: 1,
+    captcha: '',
   });
+
+  useEffect(() => {
+    getCaptcha();
+  }, []);
+
+  /**
+   * 获取验证码并将其转换为 svg 格式
+   * @returns {Promise<void>}
+   */
+  const getCaptcha = async () => {
+    // const result = await AdminController.getCaptcha();
+    const result = await getHuebCaptchaUsingGet();
+    console.log('=>(index.tsx:34) result', result);
+    const svgCaptcha = base64ToSvg(result.data.captcha);
+    setCaptcha(svgCaptcha);
+  };
 
   /**
    * 提交表单，进行登录操作
    */
   async function onFinish() {
-    // const result = await AdminController.preLogin(loginInfo);
-    const result = await loginUsingPost(loginInfo);
-    console.log('=>(preLogin.jsx:31) result', result);
+    const result = await AdminController.login(loginInfo);
+    console.log(result);
     if (result.data) {
-      // 说明账号密码正确
-      // 存储 token
       localStorage.setItem('preLoginToken', result.data.token);
-      // 跳转到后台管理系统首页
-      location.href = '/login';
+      location.href = '/'; // 登录成功后跳转到首页
     } else {
       // 显示服务器返回的错误信息
       message.warning(result.msg);
+      captchaClickHandle();
     }
   }
 
-  // 用户填写内容时更新表单控件内容
+  /**
+   * 获取新的验证码
+   */
+  async function captchaClickHandle() {
+    getCaptcha();
+  }
+
+  /**
+   * 用户填写内容时更新表单控件内容
+   * @param newInfo
+   * @param key
+   */
   function updateInfo(newInfo, key) {
     const newLoginInfo = { ...loginInfo };
     if (typeof newInfo === 'string') {
@@ -43,7 +71,6 @@ function PreLogin() {
     } else {
       newLoginInfo[key] = newInfo;
     }
-    console.log('newLoginInfo', newLoginInfo);
     setLoginInfo(newLoginInfo);
   }
 
@@ -104,25 +131,43 @@ function PreLogin() {
             />
           </Form.Item>
 
-          {/* 角色选择 */}
+          {/* 验证码 */}
           <Form.Item
-            name="role"
+            name="captcha"
             rules={[
               {
                 required: true,
-                message: '请选择角色',
+                message: '请输入验证码',
               },
             ]}
           >
-            <Select
-              placeholder="请选择角色"
-              onChange={(e) => updateInfo(e, 'role')}
-              options={[
-                { value: '1', label: '学生' },
-                { value: '2', label: '教学管理员' },
-              ]}
-            />
+            <Row align="middle">
+              <Col span={18}>
+                <Input
+                  prefix={<BarcodeOutlined className="site-form-item-icon" />}
+                  placeholder="请输入验证码"
+                  value={loginInfo.captcha}
+                  onChange={(e) => updateInfo(e.target.value, 'captcha')}
+                />
+              </Col>
+              <Col span={4}>
+                <div
+                  className={styles.captchaImg}
+                  onClick={captchaClickHandle}
+                  dangerouslySetInnerHTML={{ __html: captcha }}
+                ></div>
+              </Col>
+            </Row>
           </Form.Item>
+
+          {/*<Form.Item name="remember" className={styles.remember}>*/}
+          {/*    <Checkbox*/}
+          {/*        checked={loginInfo.remember}*/}
+          {/*        onChange={(e) => updateInfo(e.target.checked, 'remember')}*/}
+          {/*    >*/}
+          {/*        7天免登录*/}
+          {/*    </Checkbox>*/}
+          {/*</Form.Item>*/}
 
           <Form.Item>
             <Button
@@ -130,7 +175,7 @@ function PreLogin() {
               htmlType="submit"
               className={styles.loginBtn}
             >
-              授权
+              登录
             </Button>
           </Form.Item>
         </Form>
@@ -143,4 +188,4 @@ function PreLogin() {
   );
 }
 
-export default PreLogin;
+export default Index;
