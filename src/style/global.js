@@ -60,4 +60,58 @@ export const Globalstyle = createGlobalStyle`
     width: 100%;
     height: 100%;
   }
+
+  /* 侧边栏整体 */
+  .ant-layout-sider {
+    background: linear-gradient(135deg, #f8fafc 60%, #e0e7ff 100%) !important;
+    border-right: 1px solid #e0e7ff !important;
+    box-shadow: 2px 0 12px #e0e7ff44;
+    border-radius: 18px 0 0 18px;
+  }
+
+  /* 菜单项 */
+  .ant-menu-item, .ant-menu-submenu-title {
+    margin: 8px 0 !important;
+    border-radius: 8px !important;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .ant-menu-item-selected, .ant-menu-item-active, .ant-menu-submenu-title-active {
+    background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%) !important;
+    color: #fff !important;
+  }
+
+  /* 菜单icon和文字对齐 */
+  .ant-menu-item .anticon, .ant-menu-submenu-title .anticon {
+    font-size: 20px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  /* 底部个人中心 */
+  .sider-user-center {
+    display: flex;
+    align-items: center;
+    margin: 24px 0 12px 0;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: #f3f6fd;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .sider-user-center:hover {
+    background: #e0e7ff;
+  }
+  .sider-user-center img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid #e0e7ff;
+  }
+  .sider-user-center span {
+    color: #666;
+    font-size: 15px;
+    font-weight: 500;
+  }
 `;

@@ -77,7 +77,7 @@ const IntelligentQA = () => {
       </Card>
 
       {answer && (
-        <Card title="回答" style={{ flex: '1' }}>
+        <Card title="回答" style={{ marginTop: '20px' }}>
           <p>{answer}</p>
         </Card>
       )}

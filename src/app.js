@@ -71,6 +71,7 @@ export async function getInitialState() {
 export const layout = () => {
   return {
     logo: 'https://img.alicdn.com/tfs/TB1YHEpwUT1gK0jSZFhXXaAtVXa-28-27.svg',
+    title: '智慧学习平台',
     menu: {
       locale: false, // 菜单是否显示国际化
     },
@@ -110,6 +111,7 @@ export const layout = () => {
         ],
       },
     },
+    siderWidth: 180,
   };
 };
 
