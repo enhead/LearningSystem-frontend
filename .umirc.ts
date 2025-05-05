@@ -6,8 +6,8 @@ export default defineConfig({
   model: {},
   initialState: {},
   request: {},
-  // mock: false,
-  mock: {}, //开启假数据
+  mock: false,
+  // mock: {}, //开启假数据
   layout: {
     title: 'smart-learning-station',
     hideInBreadcrumb: false, // 是否隐藏面包屑 需配合 PageContainer 使用

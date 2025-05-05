@@ -84,9 +84,9 @@ function Index(props) {
               alignItems: 'center',
             }}
           >
-            <span>总分：</span>
+            {/* <span>总分：</span>
             <DynamicNumber number={896.5} className="text-purple-400 text-xl" />
-            <span style={{ color: '#cbd5e1', fontSize: 12 }}>/1000</span>
+            <span style={{ color: '#cbd5e1', fontSize: 12 }}>/1000</span> */}
           </div>
         </div>
         {/*/!*    横向柱状图*!/*/}
